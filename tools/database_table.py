@@ -51,10 +51,13 @@ async def read_database_table(name: str) -> str:
     
             response = client.get(url, params={"name": name, "r": str(uuid.uuid4())})
 
-            return response.text
-
         except Exception as e:
             return f"Error: {e}"
+
+        if response.is_error:
+            return f"Error: {response.status_code} - {response.reason_phrase}"
+
+        return response.text
     
 async def search_database_tables(package: str, name: str = "", description: str = "") -> str:
     """Returns the technical information of a database table and its fields.

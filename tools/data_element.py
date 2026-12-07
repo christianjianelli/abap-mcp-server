@@ -172,12 +172,13 @@ async def translate_data_element(translation: DataElementTranslation) -> str:
 
         return response.text
 
-async def get_data_element_translation(name: str) -> str:
+async def get_data_element_translation(name: str, language: str) -> str:
 
     """Retrieves the translation of an ABAP data element for a specific language.
 
     Args:
         name: The name of the data element to retrieve the translation for.
+        language: The language for which to retrieve the translation.
         
         Returns:
         A string containing the translation details of the data element.
@@ -187,7 +188,7 @@ async def get_data_element_translation(name: str) -> str:
     with httpx.Client(auth=auth, verify=False, timeout=60) as client:
         try:
     
-            response = client.get(url + "/get_translation", params={"name": name, "r": str(uuid.uuid4())})
+            response = client.get(url + "/get_translation", params={"name": name, "language": language, "r": str(uuid.uuid4())})
 
         except Exception as e:
             return f"Error: {e}"

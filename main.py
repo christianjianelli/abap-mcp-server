@@ -1,5 +1,6 @@
 from mcp.server.fastmcp import FastMCP
 from tools import (
+    user_info,
     domain,
     data_element,
     structure,
@@ -16,10 +17,15 @@ from tools import (
     transport_request,
     message_class,
     message,
+    abap_activate,
 )
 
 # Initialize FastMCP server
 mcp = FastMCP("ABAP")
+
+# Register the User Info tools
+for tool_name, tool_function in user_info.get_tools():
+    mcp.tool(name=tool_name)(tool_function)
 
 # Register the ABAP DDIC domain tools
 for tool_name, tool_function in domain.get_tools():
@@ -84,6 +90,10 @@ for tool_name, tool_function in message_class.get_tools():
 # Register the ABAP message tools
 for tool_name, tool_function in message.get_tools():
     mcp.tool(name=tool_name)(tool_function)
+
+# Register the ABAP Activate tools
+for tool_name, tool_function in abap_activate.get_tools():
+    mcp.tool(name=tool_name)(tool_function)    
 
 def main():
     # Initialize and run the server

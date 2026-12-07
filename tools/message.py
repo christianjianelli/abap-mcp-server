@@ -106,7 +106,7 @@ async def translate_message(translateMessage: TranslateMessage) -> str:
     """Translates a message in the SAP system based on the provided information.
 
     Args:
-        message: A TranslateMessage object containing the necessary information to translate the message.
+        translateMessage: A TranslateMessage object containing the necessary information to translate the message.
 
     Returns:
         A string indicating the result of the translate operation.
@@ -125,13 +125,14 @@ async def translate_message(translateMessage: TranslateMessage) -> str:
         
         return response.text
     
-async def delete_message(messageClass: str, messageNumber: int) -> str:
+async def delete_message(messageClass: str, messageNumber: int, transportRequest: str) -> str:
 
     """Deletes an existing message in the SAP system based on the provided information.
 
     Args:
         messageClass: The class of the message to delete.
         messageNumber: The number of the message to delete.
+        transportRequest: The transport request associated with the message.
 
     Returns:
         A string indicating the result of the delete operation.
@@ -140,7 +141,7 @@ async def delete_message(messageClass: str, messageNumber: int) -> str:
 
         try:
     
-            response = client.delete(url, params={"message_class": messageClass, "message_number": messageNumber, "transport_request": "NPLK900125"})
+            response = client.delete(url, params={"message_class": messageClass, "message_number": messageNumber, "transport_request": transportRequest})
     
         except Exception as e:
             return f"Error: {e}"
@@ -156,4 +157,5 @@ def get_tools():
         ("read_message", read_message),
         ("update_message", update_message),
         ("delete_message", delete_message),
+        ("translate_message", translate_message),
     ]

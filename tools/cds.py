@@ -70,6 +70,32 @@ async def read_cds_view(name: str) -> str:
         except Exception as e:
             return f"Error: {e}"
 
+async def search_cds_views(name: str = "", package: str = "", shortDescription: str = "") -> str:
+    """Returns a list of CDS views matching the search criteria.
+
+    Args:
+        name: The name of the CDS view to look up.
+        package: The package of the CDS view to look up.
+        shortDescription: The short description of the CDS view to look up.
+
+    Returns:
+        A list of CDS views matching the search criteria.
+    """
+    
+    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+
+        try:
+    
+            # The /search is the action to be performed
+            response = client.get(url + "/search", params={"name": name, "package": package, "shortDescription": shortDescription, "r": str(uuid.uuid4())})
+
+        except Exception as e:
+            return f"Error: {e}"        
+
+        if response.is_error:
+            return f"Error: {response.status_code} - {response.reason_phrase}"
+        
+        return response.text
 
 async def update_cds_view(cds: CdsUpdate) -> str:
     """Updates an existing CDS view.
