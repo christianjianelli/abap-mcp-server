@@ -1,6 +1,7 @@
 import httpx
 import os
 import uuid
+from typing import Literal
 
 from dotenv import load_dotenv
 
@@ -10,6 +11,31 @@ url = os.getenv("BASE_URL") + "transport_mcp"
 username = os.getenv("SAP_USERNAME")
 password = os.getenv("SAP_PASSWORD")
 auth = httpx.BasicAuth(username=username, password=password)
+
+async def create_transport_request(category: Literal["W", "K", "T"], description: str) -> str:
+    """Creates a transport request in the SAP system.
+
+    Args:
+        category: Transport category: W (Customizing), K (Workbench), or T (Transport of Copies).
+        description: Description for the new transport request.
+
+    Returns:
+        The result of the creation operation, or an error message.
+    """
+
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+        try:
+            response = await client.post(
+                url,
+                json={"category": category, "description": description},
+            )
+        except httpx.RequestError as e:
+            return f"Error: {e}"
+
+        if response.is_error:
+            return f"Error: {response.status_code} - {response.reason_phrase}"
+
+        return response.text
 
 async def read_transport_request(transport_request: str) -> str:
     """Returns the description of a transport request.
@@ -151,6 +177,7 @@ async def change_transport_request_description(transport_request: str, new_descr
 
 def get_tools():
     return [
+        ("create_transport_request", create_transport_request),
         ("read_transport_request", read_transport_request),
         ("search_transport_requests", search_transport_requests),
         ("get_current_transport_request", get_current_transport_request),
