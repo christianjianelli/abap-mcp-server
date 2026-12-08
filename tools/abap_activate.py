@@ -31,13 +31,13 @@ async def mass_activate(objects: Objects) -> str:
         A string indicating the success or failure of the objects activation.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url+ "/mass_activation", json=objects.model_dump())
+            response = await client.put(url+ "/mass_activation", json=objects.model_dump())
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -55,13 +55,13 @@ async def mass_activate_for_transport_request(transport_request: str) -> str:
         A string indicating the success or failure of the objects activation.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url+ "/mass_activation_for_transport_request", params={"transport_request": transport_request, "r": str(uuid.uuid4())})
+            response = await client.put(url+ "/mass_activation_for_transport_request", params={"transport_request": transport_request, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -79,13 +79,13 @@ async def get_allowed_object_types() -> str:
         A string containing the allowed object types for mass activation.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
 
-            response = client.get(url, params={"r": str(uuid.uuid4())})
+            response = await client.get(url, params={"r": str(uuid.uuid4())})
        
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:

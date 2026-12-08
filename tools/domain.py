@@ -56,13 +56,13 @@ async def read_domain(name: str) -> str:
         A string describing the domain (type, length, decimal places, description, etc.).
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"name": name, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -82,13 +82,13 @@ async def search_domains(package: str, name: str = "", description: str = "") ->
         A string summarizing the matching domains.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -106,13 +106,13 @@ async def create_domain(domain: DomainCreate) -> str:
         A string indicating success or failure of the domain creation.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.post(url, json=domain.model_dump())
+            response = await client.post(url, json=domain.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"       
         
         if response.is_error:
@@ -130,13 +130,13 @@ async def update_domain(domain: DomainUpdate) -> str:
         A string indicating success or failure of the domain update.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url, json=domain.model_dump())
+            response = await client.put(url, json=domain.model_dump())
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -154,13 +154,13 @@ async def translate_domain(domain: DomainTranslate) -> str:
         A string indicating success or failure of the domain translation.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.post(url + "/set_translation?r=" + str(uuid.uuid4()), json=domain.model_dump())
+            response = await client.post(url + "/set_translation?r=" + str(uuid.uuid4()), json=domain.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -179,13 +179,13 @@ async def get_domain_translation(name: str, language: str) -> str:
         A string containing the translated information.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url + "/get_translation", params={"name": name, "language": language, "r": str(uuid.uuid4())})
+            response = await client.get(url + "/get_translation", params={"name": name, "language": language, "r": str(uuid.uuid4())})
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:

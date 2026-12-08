@@ -37,13 +37,13 @@ async def create_message(message: Message) -> str:
     Returns:
         A string indicating the result of the creation operation.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.post(url, json=message.model_dump())
+            response = await client.post(url, json=message.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -63,13 +63,13 @@ async def read_message(messageClass: str, messageNumber: int, language: str = ""
         A string describing the message.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"message_class": messageClass, "message_number": messageNumber, "language": language, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"message_class": messageClass, "message_number": messageNumber, "language": language, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -87,13 +87,13 @@ async def update_message(message: Message) -> str:
     Returns:
         A string indicating the result of the update operation.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url, json=message.model_dump())
+            response = await client.put(url, json=message.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -111,13 +111,13 @@ async def translate_message(translateMessage: TranslateMessage) -> str:
     Returns:
         A string indicating the result of the translate operation.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url, json=translateMessage.model_dump())
+            response = await client.put(url, json=translateMessage.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -137,13 +137,13 @@ async def delete_message(messageClass: str, messageNumber: int, transportRequest
     Returns:
         A string indicating the result of the delete operation.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.delete(url, params={"message_class": messageClass, "message_number": messageNumber, "transport_request": transportRequest})
+            response = await client.delete(url, params={"message_class": messageClass, "message_number": messageNumber, "transport_request": transportRequest})
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:

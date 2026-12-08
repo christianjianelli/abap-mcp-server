@@ -21,13 +21,13 @@ async def read_transport_request(transport_request: str) -> str:
         A string describing the transport request (description, owner, creation date, etc.).
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"transport": transport_request, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"transport": transport_request, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -50,7 +50,7 @@ async def search_transport_requests(description: str, modifiable: bool = True, r
         A string containing the search results, which may include transport request numbers and their descriptions.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
     
         try:
 
@@ -64,9 +64,9 @@ async def search_transport_requests(description: str, modifiable: bool = True, r
                 "r": str(uuid.uuid4()),
                 } 
     
-            response = client.get(url + "/search", params=params)
+            response = await client.get(url + "/search", params=params)
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -85,13 +85,13 @@ async def get_current_transport_request(object_type: str, object_name: str) -> s
         The transport request number associated with the object, or an error message if not found.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"object_type": object_type, "object_name": object_name, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"object_type": object_type, "object_name": object_name, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -110,13 +110,13 @@ async def release_transport_request(transport_request: str) -> str:
         The result of the release operation, either success or failure with an error message.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url + "/release", params={"transport": transport_request, "r": str(uuid.uuid4())})
+            response = await client.put(url + "/release", params={"transport": transport_request, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"    
         
         if response.is_error:
@@ -135,13 +135,13 @@ async def change_transport_request_description(transport_request: str, new_descr
         The result of the modification operation, either success or failure with an error message.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url + "/change_description", params={"transport": transport_request, "description": new_description, "r": str(uuid.uuid4())})
+            response = await client.put(url + "/change_description", params={"transport": transport_request, "description": new_description, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"       
         
         if response.is_error:

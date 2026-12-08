@@ -34,13 +34,13 @@ async def read_function_group(name: str) -> str:
         The description, package and source code of the ABAP function group.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
 
-            response = client.get(url, params={"name": name, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -60,13 +60,13 @@ async def search_function_groups(package: str, name: str = "", description: str 
         A list of ABAP function groups matching the search criteria.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
 
-            response = client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
        
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -84,14 +84,14 @@ async def create_function_group(functionGroupCreate: FunctionGroupCreate) -> str
         A message indicating whether the creation was successful or not.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
 
-            response = client.post(url, json=functionGroupCreate.model_dump())
+            response = await client.post(url, json=functionGroupCreate.model_dump())
 
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -109,14 +109,14 @@ async def update_function_group(functionGroupUpdate: FunctionGroupUpdate) -> str
         A message indicating whether the update was successful or not.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
 
-            response = client.put(url, json=functionGroupUpdate.model_dump())
+            response = await client.put(url, json=functionGroupUpdate.model_dump())
 
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -134,13 +134,13 @@ async def check_function_group_syntax(name: str) -> str:
         A message indicating whether the source code is syntactically correct or not.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
 
-            response = client.get(url + "/check", params={"name": name, "r": str(uuid.uuid4())})
+            response = await client.get(url + "/check", params={"name": name, "r": str(uuid.uuid4())})
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -158,13 +158,13 @@ async def activate_function_group(name: str) -> str:
         A message indicating whether the activation was successful or not.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
 
-            response = client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
+            response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:

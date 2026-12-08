@@ -30,7 +30,7 @@ async def execute_sql_query(fieldlist: str, table: str, where_clause: str) -> st
     
             response = await client.get(url, params={"fieldlist": fieldlist, "table": table, "where": where_clause, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -55,7 +55,7 @@ async def execute_sql_insert(table: str, data: Dict[str, Any]) -> str:
 
             response = await client.post(url, params={"table": table, "r": str(uuid.uuid4())}, json=data)
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -81,7 +81,7 @@ async def execute_sql_update(table: str, fieldlist: str, where_clause: str) -> s
 
             response = await client.put(url, params={"table": table, "fieldlist": fieldlist, "where": where_clause, "r": str(uuid.uuid4())})
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -106,7 +106,7 @@ async def execute_sql_delete(table: str, where_clause: str) -> str:
 
             response = await client.delete(url, params={"table": table, "where": where_clause, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:

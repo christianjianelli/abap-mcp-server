@@ -60,13 +60,13 @@ async def read_data_element(name: str) -> str:
         A string describing the data element (type, length, decimal places, description, etc.).
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"name": name, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
 
         if response.is_error:
@@ -85,13 +85,13 @@ async def search_data_elements(package: str, name: str = "", description: str = 
         A string summarizing the matching data elements.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
                 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -109,13 +109,13 @@ async def create_data_element(data_element: DataElementCreate) -> str:
         A string indicating success or failure of the creation operation.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.post(url, json=data_element.model_dump())
+            response = await client.post(url, json=data_element.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"       
         
         if response.is_error:
@@ -133,13 +133,13 @@ async def update_data_element(data_element: DataElementUpdate) -> str:
         A string indicating success or failure of the update operation.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url, json=data_element.model_dump())
+            response = await client.put(url, json=data_element.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -158,13 +158,13 @@ async def translate_data_element(translation: DataElementTranslation) -> str:
         A string indicating success or failure of the translation operation.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url + "/set_translation", json=translation.model_dump())
+            response = await client.put(url + "/set_translation", json=translation.model_dump())
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -185,12 +185,12 @@ async def get_data_element_translation(name: str, language: str) -> str:
     
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
         try:
     
-            response = client.get(url + "/get_translation", params={"name": name, "language": language, "r": str(uuid.uuid4())})
+            response = await client.get(url + "/get_translation", params={"name": name, "language": language, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:

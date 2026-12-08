@@ -35,13 +35,13 @@ async def create_message_class(messageClass: CreateMessageClass) -> str:
     Returns:
         A string indicating the result of the creation operation.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.post(url, json=messageClass.model_dump())
+            response = await client.post(url, json=messageClass.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -59,13 +59,13 @@ async def read_message_class(messageClass: str) -> str:
         A string describing the message class (description, owner, creation date, etc.).
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"name": messageClass, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"name": messageClass, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -83,13 +83,13 @@ async def update_message_class(messageClass: UpdateMessageClass) -> str:
     Returns:
         A string indicating the result of the update operation.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url, json=messageClass.model_dump())
+            response = await client.put(url, json=messageClass.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:

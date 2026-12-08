@@ -45,13 +45,13 @@ async def read_database_table(name: str) -> str:
     Returns:
         The technical information of the database table and its fields.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
         
         try:
     
-            response = client.get(url, params={"name": name, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
 
         if response.is_error:
@@ -71,13 +71,13 @@ async def search_database_tables(package: str, name: str = "", description: str 
         A string with a list of database tables containing their names and descriptions.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"name": name, "package": package, "description": description, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"name": name, "package": package, "description": description, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -95,13 +95,13 @@ async def create_database_table(table: DatabaseTableCreate) -> str:
         A string indicating the success or failure of the database table creation.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.post(url, json=table.model_dump())
+            response = await client.post(url, json=table.model_dump())
     
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:
@@ -119,13 +119,13 @@ async def update_database_table(table: DatabaseTableUpdate) -> str:
         A string indicating the success or failure of the database table update.
     """
 
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.put(url, json=table.model_dump())
+            response = await client.put(url, json=table.model_dump())
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
         
         if response.is_error:

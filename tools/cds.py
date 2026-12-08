@@ -34,16 +34,16 @@ async def create_cds_view(cds: CdsCreate) -> str:
     Returns:
         A message indicating the result of the operation.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
         try:
-            response = client.post(url, json=cds.model_dump())
+            response = await client.post(url, json=cds.model_dump())
 
             if response.is_error:
                 return f"Error: {response.status_code} - {response.reason_phrase}"
 
             return response.text
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
 
 async def read_cds_view(name: str) -> str:
@@ -56,18 +56,18 @@ async def read_cds_view(name: str) -> str:
         The source code of the CDS view.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.get(url, params={"name": name, "r": str(uuid.uuid4())})
+            response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
 
             if response.is_error:
                 return f"Error: {response.status_code} - {response.reason_phrase}"
 
             return response.text
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
 
 async def search_cds_views(name: str = "", package: str = "", shortDescription: str = "") -> str:
@@ -82,14 +82,14 @@ async def search_cds_views(name: str = "", package: str = "", shortDescription: 
         A list of CDS views matching the search criteria.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
             # The /search is the action to be performed
-            response = client.get(url + "/search", params={"name": name, "package": package, "shortDescription": shortDescription, "r": str(uuid.uuid4())})
+            response = await client.get(url + "/search", params={"name": name, "package": package, "shortDescription": shortDescription, "r": str(uuid.uuid4())})
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"        
 
         if response.is_error:
@@ -106,16 +106,16 @@ async def update_cds_view(cds: CdsUpdate) -> str:
     Returns:
         A message indicating the result of the operation.
     """
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
         try:
-            response = client.put(url, json=cds.model_dump())
+            response = await client.put(url, json=cds.model_dump())
 
             if response.is_error:
                 return f"Error: {response.status_code} - {response.reason_phrase}"
 
             return response.text
         
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
 
 async def delete_cds_view(name: str, transport_request: str) -> str:
@@ -129,18 +129,18 @@ async def delete_cds_view(name: str, transport_request: str) -> str:
         A message indicating the result of the operation.
     """
     
-    with httpx.Client(auth=auth, verify=False, timeout=60) as client:
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
 
         try:
     
-            response = client.delete(url, params={"name": name, "transport_request": transport_request, "r": str(uuid.uuid4())})
+            response = await client.delete(url, params={"name": name, "transport_request": transport_request, "r": str(uuid.uuid4())})
 
             if response.is_error:
                 return f"Error: {response.status_code} - {response.reason_phrase}"
             
             return response.text
 
-        except Exception as e:
+        except httpx.RequestError as e:
             return f"Error: {e}"
 
 def get_tools():
