@@ -79,7 +79,14 @@ sequenceDiagram
 - **Transport Requests**
   - Create workbench and customizing requests
   - Search and read transport request details
+  - Find the current modifiable request assigned to an object
+  - Change a transport request description
   - Release transport requests
+
+### User Information
+
+- **Current User**
+  - Get the username configured for the SAP connection
 
 ### Messages and Message Classes
 
@@ -93,6 +100,7 @@ sequenceDiagram
 
 - **ABAP Mass Activation**
   - Mass activation of objects passing a list of objects or a transport request
+  - List the object types supported for mass activation
 
 ## Installation
 

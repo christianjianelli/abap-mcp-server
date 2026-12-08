@@ -6,10 +6,10 @@ load_dotenv()
 username = os.getenv("SAP_USERNAME")
 
 def get_current_username() -> str:
-    """Returns the current username you are logged in as.
+    """Returns the current username configured for the SAP connection.
 
     Returns:
-        The current username you are logged in as.
+        The current username configured for the SAP connection
     """
     return username 
 

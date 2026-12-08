@@ -147,6 +147,7 @@ def get_tools():
     return [
         ("create_cds_view", create_cds_view),
         ("read_cds_view", read_cds_view),
+        ("search_cds_views", search_cds_views),
         ("update_cds_view", update_cds_view),
         ("delete_cds_view", delete_cds_view),
     ]
