@@ -16,6 +16,17 @@ class Component(BaseModel):
     decimals: int = 0
     refField: str
 
+class ComponentUpdate(BaseModel):
+    fieldName: str
+    keyFlag: bool = False
+    shortDescription: str
+    dataElement: str
+    dataType: str
+    length: int
+    decimals: int = 0
+    refField: str    
+    deletionFlag: bool = False
+
 class DatabaseTableCreate(BaseModel):
     name: str
     shortDescription: str
@@ -27,7 +38,7 @@ class DatabaseTableUpdate(BaseModel):
     name: str
     shortDescription: str
     transportRequest: str
-    components: List[Component]
+    components: List[ComponentUpdate]
 
 load_dotenv()
 
@@ -112,8 +123,23 @@ async def create_database_table(table: DatabaseTableCreate) -> str:
 async def update_database_table(table: DatabaseTableUpdate) -> str:
     """Updates a database table in the SAP ABAP system based on the provided technical information.
 
+    If components is not empty, it must contain ALL existing fields, in their current order, together with
+    your changes. The update is rejected if an existing field is missing. Before updating, read the table
+    with read_database_table.
+
+    To delete a field, send it with deletionFlag set to true. Its data will be lost, so only do this if the
+    user explicitly asked to delete the field.
+
+    To keep the fields unchanged (e.g. to change only the description), send an empty components list.
+
+    Set keyFlag to true for every key field, otherwise the field is removed from the primary key.
+    
+    Foreign keys and search help assignments of the remaining fields are preserved, but cannot be changed
+    with this tool.
+
     Args:
         table: A DatabaseTableUpdate object containing the technical information of the database table to be updated.
+            components must contain the complete field list, or be empty to keep the existing fields.
 
     Returns:
         A string indicating the success or failure of the database table update.

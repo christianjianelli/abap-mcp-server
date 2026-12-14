@@ -115,7 +115,7 @@ async def get_current_transport_request(object_type: str, object_name: str) -> s
 
         try:
     
-            response = await client.get(url, params={"object_type": object_type, "object_name": object_name, "r": str(uuid.uuid4())})
+            response = await client.get(url + '/get_current_transport_request', params={"object_type": object_type, "object_name": object_name, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
             return f"Error: {e}"
