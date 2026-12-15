@@ -14,6 +14,7 @@ class Component(BaseModel):
     dataType: str
     length: int
     decimals: int = 0
+    refTable: str
     refField: str
 
 class StructureCreate(BaseModel):

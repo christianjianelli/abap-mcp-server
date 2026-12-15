@@ -9,21 +9,25 @@ from dotenv import load_dotenv
 class Component(BaseModel):
     fieldName: str
     keyFlag: bool = False
+    notNull: bool = False
     shortDescription: str
     dataElement: str
     dataType: str
     length: int
     decimals: int = 0
+    refTable: str
     refField: str
 
 class ComponentUpdate(BaseModel):
     fieldName: str
     keyFlag: bool = False
+    notNull: bool = False
     shortDescription: str
     dataElement: str
     dataType: str
     length: int
     decimals: int = 0
+    refTable: str
     refField: str    
     deletionFlag: bool = False
 
@@ -98,7 +102,9 @@ async def search_database_tables(package: str, name: str = "", description: str 
         
 async def create_database_table(table: DatabaseTableCreate) -> str:
     """Creates a database table in the SAP ABAP system based on the provided technical information.
-    
+
+    The table name can have at most 16 characters.
+
     Args:
         table: A DatabaseTableCreate object containing the technical information of the database table to be created.
 
@@ -133,6 +139,8 @@ async def update_database_table(table: DatabaseTableUpdate) -> str:
     To keep the fields unchanged (e.g. to change only the description), send an empty components list.
 
     Set keyFlag to true for every key field, otherwise the field is removed from the primary key.
+
+    Set notNull to true for every field that is currently NOT NULL, otherwise the flag is removed from the field.
     
     Foreign keys and search help assignments of the remaining fields are preserved, but cannot be changed
     with this tool.
