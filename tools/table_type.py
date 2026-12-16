@@ -6,18 +6,33 @@ from pydantic import BaseModel
 
 from dotenv import load_dotenv
 
+class PrimaryKeyField(BaseModel):
+    typename: str
+    seckeyname: str
+    keyfdpos: int
+    rowtypepos: int
+    keyfield: str
+
 class TableTypeCreate(BaseModel):
     name: str
     shortDescription: str
     rowType: str
+    accessMode: str
+    keydef: str
+    keykind: str
     transportRequest: str
     package: str
+    dd42v_tab: list[PrimaryKeyField] = [] 
 
 class TableTypeUpdate(BaseModel):
     name: str
     shortDescription: str
     rowType: str
+    accessMode: str
+    keydef: str
+    keykind: str
     transportRequest: str
+    dd42v_tab: list[PrimaryKeyField] = []
 
 load_dotenv()
 
