@@ -17,6 +17,17 @@ class Component(BaseModel):
     refTable: str
     refField: str
 
+class ComponentUpdate(BaseModel):
+    fieldName: str
+    shortDescription: str
+    dataElement: str
+    dataType: str
+    length: int
+    decimals: int = 0
+    refTable: str
+    refField: str
+    deletionFlag: bool = False
+
 class StructureCreate(BaseModel):
     name: str
     shortDescription: str
@@ -28,7 +39,7 @@ class StructureUpdate(BaseModel):
     name: str
     shortDescription: str
     transportRequest: str
-    components: List[Component]    
+    components: List[ComponentUpdate]
 
 load_dotenv()
 
@@ -114,14 +125,29 @@ async def create_structure(structure: StructureCreate) -> str:
 async def update_structure(structure: StructureUpdate) -> str:
 
     """Updates an existing structure in the SAP system based on the provided information.
-    
+
+    If components is not empty, it must contain ALL existing fields, in their current order, together with
+    your changes. The update is rejected if an existing field is missing. Before updating, read the structure
+    with read_structure.
+
+    To delete a field, send it with deletionFlag set to true. Only do this if the user explicitly asked to
+    delete the field.
+
+    To keep the fields unchanged (e.g. to change only the description), send an empty components list.
+
+    refTable is the reference table of a currency/quantity field; if empty while refField is set, the
+    structure itself is used as reference table.
+
+    Structures with includes (.INCLUDE / .APPEND) cannot be updated with this tool.
+    Foreign keys and search help assignments of the remaining fields are preserved, but cannot be changed
+    with this tool.
+
     Args:
-    structure: 
-        A StructureUpdate object containing the necessary information to update the structure.
-    
+        structure: A StructureUpdate object containing the necessary information to update the structure.
+            components must contain the complete field list, or be empty to keep the existing fields.
+
     Returns:
         A string indicating the result of the update operation.
-    
     """
 
     async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
