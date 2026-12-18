@@ -42,7 +42,7 @@ async def create_message_class(messageClass: CreateMessageClass) -> str:
             response = await client.post(url, json=messageClass.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -66,7 +66,7 @@ async def read_message_class(messageClass: str) -> str:
             response = await client.get(url, params={"name": messageClass, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -90,7 +90,7 @@ async def update_message_class(messageClass: UpdateMessageClass) -> str:
             response = await client.put(url, json=messageClass.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

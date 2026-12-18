@@ -67,7 +67,7 @@ async def read_data_element(name: str) -> str:
             response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
 
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -92,7 +92,7 @@ async def search_data_elements(package: str, name: str = "", description: str = 
             response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
                 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -116,7 +116,7 @@ async def create_data_element(data_element: DataElementCreate) -> str:
             response = await client.post(url, json=data_element.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"       
+            return f"Error: {e!r}"       
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -140,7 +140,7 @@ async def update_data_element(data_element: DataElementUpdate) -> str:
             response = await client.put(url, json=data_element.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -165,7 +165,7 @@ async def translate_data_element(translation: DataElementTranslation) -> str:
             response = await client.put(url + "/set_translation", json=translation.model_dump())
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -191,7 +191,7 @@ async def get_data_element_translation(name: str, language: str) -> str:
             response = await client.get(url + "/get_translation", params={"name": name, "language": language, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

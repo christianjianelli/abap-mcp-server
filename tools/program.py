@@ -42,7 +42,7 @@ async def read_program(name: str) -> str:
             response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
        
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -68,7 +68,7 @@ async def search_programs(package: str, name: str = "", description: str = "") -
             response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
        
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -93,7 +93,7 @@ async def create_program(programCreate: ProgramCreate) -> str:
 
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -119,7 +119,7 @@ async def update_program(programUpdate: ProgramUpdate) -> str:
 
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -143,7 +143,7 @@ async def activate_program(name: str) -> str:
             response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -167,7 +167,7 @@ async def check_program_syntax(name: str) -> str:
             response = await client.get(url + "/check", params={"name": name, "r": str(uuid.uuid4())})
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

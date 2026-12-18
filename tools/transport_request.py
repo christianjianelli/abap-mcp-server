@@ -30,7 +30,7 @@ async def create_transport_request(category: Literal["W", "K", "T"], description
                 json={"category": category, "description": description},
             )
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
 
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -54,7 +54,7 @@ async def read_transport_request(transport_request: str) -> str:
             response = await client.get(url, params={"transport": transport_request, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -93,7 +93,7 @@ async def search_transport_requests(description: str, modifiable: bool = True, r
             response = await client.get(url + "/search", params=params)
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -118,7 +118,7 @@ async def get_current_transport_request(object_type: str, object_name: str) -> s
             response = await client.get(url + '/get_current_transport_request', params={"object_type": object_type, "object_name": object_name, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -143,7 +143,7 @@ async def release_transport_request(transport_request: str) -> str:
             response = await client.put(url + "/release", params={"transport": transport_request, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"    
+            return f"Error: {e!r}"    
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -168,7 +168,7 @@ async def change_transport_request_description(transport_request: str, new_descr
             response = await client.put(url + "/change_description", params={"transport": transport_request, "description": new_description, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"       
+            return f"Error: {e!r}"       
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

@@ -38,7 +38,7 @@ async def mass_activate(objects: Objects) -> str:
             response = await client.put(url+ "/mass_activation", json=objects.model_dump())
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -62,7 +62,7 @@ async def mass_activate_for_transport_request(transport_request: str) -> str:
             response = await client.put(url+ "/mass_activation_for_transport_request", params={"transport_request": transport_request, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -86,7 +86,7 @@ async def get_allowed_object_types() -> str:
             response = await client.get(url, params={"r": str(uuid.uuid4())})
        
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

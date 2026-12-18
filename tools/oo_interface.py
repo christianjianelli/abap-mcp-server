@@ -43,7 +43,7 @@ async def read_interface(name: str) -> str:
             response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
        
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -70,7 +70,7 @@ async def search_interfaces(package: str, name: str = "", description: str = "")
             response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
 
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -94,7 +94,7 @@ async def create_interface(abapInterfaceCreate: InterfaceCreate) -> str:
             response = await client.post(url, json=abapInterfaceCreate.model_dump())
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -118,7 +118,7 @@ async def update_interface(abapInterfaceUpdate: InterfaceUpdate) -> str:
             response = await client.put(url, json=abapInterfaceUpdate.model_dump())
 
         except httpx.RequestError as e:
-            return f"Error: {e}"        
+            return f"Error: {e!r}"        
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -142,7 +142,7 @@ async def activate_interface(name: str) -> str:
             response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -167,7 +167,7 @@ async def check_interface_syntax(name: str) -> str:
             response = await client.get(url + "/check", params={"name": name, "r": str(uuid.uuid4())})
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

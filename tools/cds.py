@@ -44,7 +44,7 @@ async def create_cds_view(cds: CdsCreate) -> str:
             return response.text
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
 
 async def read_cds_view(name: str) -> str:
     """Returns the source code of a CDS view.
@@ -68,7 +68,7 @@ async def read_cds_view(name: str) -> str:
             return response.text
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
 
 async def search_cds_views(name: str = "", package: str = "", shortDescription: str = "") -> str:
     """Returns a list of CDS views matching the search criteria.
@@ -90,7 +90,7 @@ async def search_cds_views(name: str = "", package: str = "", shortDescription: 
             response = await client.get(url + "/search", params={"name": name, "package": package, "shortDescription": shortDescription, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"        
+            return f"Error: {e!r}"        
 
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -116,7 +116,7 @@ async def update_cds_view(cds: CdsUpdate) -> str:
             return response.text
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
 
 async def delete_cds_view(name: str, transport_request: str) -> str:
     """Deletes a CDS view.
@@ -141,7 +141,7 @@ async def delete_cds_view(name: str, transport_request: str) -> str:
             return response.text
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
 
 def get_tools():
     return [

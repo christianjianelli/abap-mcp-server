@@ -67,7 +67,7 @@ async def read_database_table(name: str) -> str:
             response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
 
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -93,7 +93,7 @@ async def search_database_tables(package: str, name: str = "", description: str 
             response = await client.get(url, params={"name": name, "package": package, "description": description, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -119,7 +119,7 @@ async def create_database_table(table: DatabaseTableCreate) -> str:
             response = await client.post(url, json=table.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -160,7 +160,7 @@ async def update_database_table(table: DatabaseTableUpdate) -> str:
             response = await client.put(url, json=table.model_dump())
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

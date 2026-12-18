@@ -71,7 +71,7 @@ async def execute_sql_query(fieldlist: str, table: str, conditions: List[Conditi
             response = await client.get(url, params={"fieldlist": fieldlist, "table": table, "where": _conditions_to_json(conditions), "max_rows": max_rows, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -96,7 +96,7 @@ async def execute_sql_insert(table: str, data: Dict[str, Optional[Scalar]]) -> s
             response = await client.post(url, params={"table": table, "r": str(uuid.uuid4())}, json=_values_to_text(data))
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -122,7 +122,7 @@ async def execute_sql_update(table: str, values: Dict[str, Scalar], conditions: 
             response = await client.put(url, params={"table": table, "values": json.dumps(_values_to_text(values)), "where": _conditions_to_json(conditions), "r": str(uuid.uuid4())})
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -147,7 +147,7 @@ async def execute_sql_delete(table: str, conditions: List[Condition]) -> str:
             response = await client.delete(url, params={"table": table, "where": _conditions_to_json(conditions), "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

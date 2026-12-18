@@ -65,7 +65,7 @@ async def read_structure(name: str) -> str:
             response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -91,7 +91,7 @@ async def search_structures(package: str, name: str = "", description: str = "")
             response = await client.get(url, params={"name": name, "package": package, "description": description, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -115,7 +115,7 @@ async def create_structure(structure: StructureCreate) -> str:
             response = await client.post(url, json=structure.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -157,7 +157,7 @@ async def update_structure(structure: StructureUpdate) -> str:
             response = await client.put(url, json=structure.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"        
+            return f"Error: {e!r}"        
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

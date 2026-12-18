@@ -63,7 +63,7 @@ async def read_domain(name: str) -> str:
             response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -89,7 +89,7 @@ async def search_domains(package: str, name: str = "", description: str = "") ->
             response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -113,7 +113,7 @@ async def create_domain(domain: DomainCreate) -> str:
             response = await client.post(url, json=domain.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"       
+            return f"Error: {e!r}"       
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -137,7 +137,7 @@ async def update_domain(domain: DomainUpdate) -> str:
             response = await client.put(url, json=domain.model_dump())
 
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -161,7 +161,7 @@ async def translate_domain(domain: DomainTranslate) -> str:
             response = await client.post(url + "/set_translation?r=" + str(uuid.uuid4()), json=domain.model_dump())
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -186,7 +186,7 @@ async def get_domain_translation(name: str, language: str) -> str:
             response = await client.get(url + "/get_translation", params={"name": name, "language": language, "r": str(uuid.uuid4())})
     
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

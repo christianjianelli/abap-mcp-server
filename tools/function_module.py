@@ -42,7 +42,7 @@ async def read_function_module(name: str) -> str:
             response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -68,7 +68,7 @@ async def search_function_modules(package: str, name: str = "", description: str
             response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
        
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -93,7 +93,7 @@ async def create_function_module(functionModuleCreate: FunctionModuleCreate) -> 
 
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -118,7 +118,7 @@ async def update_function_module(functionModuleUpdate: FunctionModuleUpdate) -> 
 
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -142,7 +142,7 @@ async def check_function_module_syntax(name: str) -> str:
             response = await client.get(url + "/check", params={"name": name, "r": str(uuid.uuid4())})
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -166,7 +166,7 @@ async def activate_function_module(name: str) -> str:
             response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
