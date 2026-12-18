@@ -8,6 +8,17 @@ Legend
 + : added
 - : removed
 
+2026-12-18
+-------------------
+
+* SQL tools - Whitelist bypass through subqueries in the WHERE clause
+! SQL tools - Structured conditions and values instead of SQL text (requires the new version of class YCL_AAI_REST_SQL_MCP and class YCL_AAI_FC_SQL_EXECUTOR)
+! SQL tools - Whitelists are evaluated as ranges (single values, patterns, intervals and exclusions). At least one inclusion is required
+* SQL tools - Values that do not fit the field are rejected instead of truncated
+* SQL tools - Queries return only the requested fields
++ SQL tools - Row limits
+
+
 2026-07-18
 -------------------
 

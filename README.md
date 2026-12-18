@@ -56,6 +56,7 @@ sequenceDiagram
 
 - **SQL**
   - Perform SELECT, INSERT, UPDATE and DELETE statements on the SAP system
+  - See [SQL Tools Security](#sql-tools-security) for the required setup
 
 ### ABAP Coding
 
@@ -101,6 +102,34 @@ sequenceDiagram
 - **ABAP Mass Activation**
   - Mass activation of objects passing a list of objects or a transport request
   - List the object types supported for mass activation
+
+## SQL Tools Security
+
+The SQL tools never accept raw SQL text. Conditions and values are sent as structured data, validated against the ABAP Dictionary and escaped in the SAP system.
+
+These tools are meant for development systems only. Never transport them to a production system.
+
+A table can only be accessed if it is on the whitelist of the operation. The whitelists are selection options (type `S`) in table `TVARVC` (transaction `STVARV`):
+
+- `YAAI_MCP_SQL_READ_WHITELIST`
+- `YAAI_MCP_SQL_INSERT_WHITELIST`
+- `YAAI_MCP_SQL_UPDATE_WHITELIST`
+- `YAAI_MCP_SQL_DELETE_WHITELIST`
+
+The entries are evaluated as an ABAP range:
+
+| Sign | Option | Low | High | Effect |
+|------|--------|-----|------|--------|
+| `I` | `EQ` | `SFLIGHT` | | Allows a single table |
+| `I` | `CP` | `Z*` | | Allows all tables that match the pattern |
+| `I` | `BT` | `ZA` | `ZC` | Allows all names from `ZA` to `ZC` in alphabetical order (`ZC_ORDERS` is not included) |
+| `E` | `EQ` | `USR02` | | Excludes a table, even if another entry allows it |
+
+Wildcards require the option `CP`. With `EQ`, `Z*` is taken literally. If a whitelist does not exist or has no entry with sign `I`, access is denied.
+
+Changes to `TVARVC` itself are always rejected.
+
+Limits: a query returns at most 1000 records (default 100). UPDATE and DELETE require at least one condition and change at most 100 records per call.
 
 ## Installation
 
