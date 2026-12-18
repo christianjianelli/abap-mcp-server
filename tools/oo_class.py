@@ -1,6 +1,7 @@
 import httpx
 import os
 import uuid
+from typing import Literal, Optional
 
 from dotenv import load_dotenv
 from pydantic import BaseModel
@@ -13,7 +14,7 @@ class ClassCreate(BaseModel):
 
 class ClassUpdate(BaseModel):
     name: str
-    shortDescription: str
+    shortDescription: Optional[str] = ""
     transportRequest: str
     sourceCode: str
 
@@ -24,11 +25,19 @@ username = os.getenv("SAP_USERNAME")
 password = os.getenv("SAP_PASSWORD")
 auth = httpx.BasicAuth(username=username, password=password)
 
-async def read_class(name: str) -> str:
+async def read_class(name: str, include: Optional[Literal["definitions", "implementations", "macros", "testclasses"]] = None) -> str:
     """Returns the source code of an ABAP class.
+
+    By default, only the global class is returned. Local classes and types, macros and ABAP Unit test classes
+    are stored in separate includes. They may use components of the global class, so read them with the include
+    parameter before changing or removing existing components.
+
+    The source code of an include is read-only: never send it to update_class.
 
     Args:
         name: The name of the ABAP class to look up.
+        include: The include to read instead of the global class (optional): definitions (local definitions),
+            implementations (local implementations), macros or testclasses.
 
     Returns:
         The source code of the ABAP class.
@@ -38,10 +47,15 @@ async def read_class(name: str) -> str:
 
         try:
 
-            response = await client.get(url, params={"name": name, "r": str(uuid.uuid4())})
+            params = {"name": name, "r": str(uuid.uuid4())}
+
+            if include:
+                params["include"] = include
+
+            response = await client.get(url, params=params)
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -67,7 +81,7 @@ async def search_classes(package: str, name: str = "", description: str = "") ->
             response = await client.get(url, params={"package": package, "name": name, "description": description, "r": str(uuid.uuid4())})
        
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -92,7 +106,7 @@ async def create_class(abapClassCreate: ClassCreate) -> str:
 
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -100,10 +114,24 @@ async def create_class(abapClassCreate: ClassCreate) -> str:
         return response.text
 
 async def update_class(abapClassUpdate: ClassUpdate) -> str:
-    """Updates an existing ABAP class.
+    """Updates the source code of an existing ABAP class.
+
+    sourceCode replaces the whole global class, so it must contain the COMPLETE source code (definition and
+    implementation), not only the changed parts. Before updating, read the class with read_class.
+
+    The updated class is saved as inactive. Afterwards, use check_class_syntax and activate_class.
+
+    To keep the current description, leave shortDescription empty.
+
+    Generated classes and classes of special categories (other than general, exception and test classes)
+    cannot be updated with this tool. SAP may also refuse the update, e.g. if the class is locked by a user,
+    enhanced, or belongs to another system. If the update is refused, inform the user about the reason.
+
+    Local definitions, local implementations, macros and test classes cannot be changed with this tool. Read
+    them with the include parameter of read_class to make sure that your changes do not break them.
 
     Args:
-        abapClass: An instance of ClassUpdate containing the updated class details.
+        abapClassUpdate: An instance of ClassUpdate containing the updated class details.
 
     Returns:
         A message indicating whether the update was successful or not.
@@ -116,7 +144,7 @@ async def update_class(abapClassUpdate: ClassUpdate) -> str:
             response = await client.put(url, json=abapClassUpdate.model_dump())
         
         except httpx.RequestError as e:
-            return f"Error: {e}"        
+            return f"Error: {e!r}"        
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -140,7 +168,7 @@ async def activate_class(name: str) -> str:
             response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"
@@ -164,7 +192,7 @@ async def check_class_syntax(name: str) -> str:
             response = await client.get(url + "/check", params={"name": name, "r": str(uuid.uuid4())})
         
         except httpx.RequestError as e:
-            return f"Error: {e}"
+            return f"Error: {e!r}"
         
         if response.is_error:
             return f"Error: {response.status_code} - {response.reason_phrase}"

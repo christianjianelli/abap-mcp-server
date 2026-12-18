@@ -17,6 +17,15 @@ Legend
 * SQL tools - Values that do not fit the field are rejected instead of truncated
 * SQL tools - Queries return only the requested fields
 + SQL tools - Row limits
+* Class tools - Syntax check no longer reports success when the check could not be executed (requires the new version of class YCL_AAI_REST_OO_CLASS_MCP and class YCL_AAI_FC_OO_CLASS_TOOLS)
+* Class tools - Lock errors and failed requests are reported with the reason returned by SAP
+* Class tools - Warnings no longer prevent the activation
+* Class tools - Activation status and descriptions fixed in the search
+! Class tools - Syntax check messages show the severity
+! Class tools - The short description is optional in the update
+! Class tools - Generated classes and classes of special categories cannot be updated
++ Class tools - Local definitions, local implementations, macros and test classes can be read
+* Timeout errors are no longer reported with an empty message
 
 
 2026-07-18
