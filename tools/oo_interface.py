@@ -102,10 +102,23 @@ async def create_interface(abapInterfaceCreate: InterfaceCreate) -> str:
         return response.text
 
 async def update_interface(abapInterfaceUpdate: InterfaceUpdate) -> str:
-    """Updates an existing ABAP interface.
+    """Updates the source code of an existing ABAP interface.
+
+    sourceCode replaces the whole interface, so it must contain the COMPLETE source code, not only the changed
+    parts. Before updating, read the interface with read_interface.
+
+    The updated interface is saved as inactive. Afterwards, use check_interface_syntax and activate_interface.
+
+    Changing or removing existing components, or adding new methods, can break the classes that implement or
+    use the interface.
+
+    To keep the current description, leave shortDescription empty.
+
+    Generated interfaces cannot be updated with this tool. SAP may also refuse the update, e.g. if the interface
+    is locked by a user or belongs to another system. If the update is refused, inform the user about the reason.
 
     Args:
-        abapInterface: An instance of InterfaceUpdate containing the updated interface details.
+        abapInterfaceUpdate: An instance of InterfaceUpdate containing the updated interface details.
 
     Returns:
         A message indicating whether the update was successful or not.
