@@ -151,12 +151,14 @@ graph RL
 
 You also need a working Python environment that can install the packages from `requirements.txt`.
 
+To use the client examples as written, install [uv](https://docs.astral.sh/uv/getting-started/installation/). If you don't use uv, see [How the client starts the server](#prerequisite-how-the-client-starts-the-server) for running the server directly with the venv's Python.
+
 ### Installation Steps
 
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/christianjianelli/yaai_mcp.git
+git clone https://github.com/christianjianelli/abap-mcp-server.git
 cd abap-mcp-server
 ```
 
@@ -194,11 +196,34 @@ SAP_PASSWORD=<your-password>
 
 `BASE_URL` is used as the prefix for the individual MCP tool endpoints. Update the host (https://vhcalnplci.dummy.nodomain) and port (44300) to match your ABAP server.
 
-5. Set up your local MCP server in Github Copilot in Eclipse
+## Configure your MCP client
+ 
+The server runs over **stdio**: the MCP client starts `main.py` itself, so you don't run it by hand. Each client only needs to know the command that starts it.
+ 
+### Prerequisite: how the client starts the server
+ 
+The examples below use [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs `main.py` with the `.venv` in the project folder:
+ 
+```bash
+uv --directory /path/to/abap-mcp-server run main.py
+```
+ 
+If you don't use uv, point the client straight at the Python of the virtual environment you created in step 2:
+ 
+- macOS/Linux: `/path/to/abap-mcp-server/.venv/bin/python /path/to/abap-mcp-server/main.py`
+- Windows: `D:\Python\abap-mcp-server\.venv\Scripts\python.exe D:\Python\abap-mcp-server\main.py`
+ 
+Test the command once in a terminal before you add it to a client. If it starts and waits silently, it works (stop it with Ctrl+C).
+ 
+### SAP credentials
+ 
+The server reads `BASE_URL`, `SAP_USERNAME` and `SAP_PASSWORD` from the `.env` file in the project folder, whatever folder the client starts it from, so you don't need to repeat them in the client configuration.
+ 
+You can also pass them as environment variables from the client (shown below). Variables set by the client take precedence over `.env`. Don't put the password in a configuration file that is committed to Git (for example a project `.mcp.json` or `.codex/config.toml`).
+ 
+### GitHub Copilot for Eclipse
 
-> Note: The server runs over stdio, so it is meant to be launched by the MCP client.
-
-Click on the Configure Tools button in the Copilot chat window or the click on the Copilot menu -> Edit Preferences -> find the MCP Servers section.
+Click on the Configure Tools button in the Copilot chat window or click on the Copilot menu -> Edit Preferences -> find the MCP Servers section.
 
 <p>
   <img src="docs/images/github_copilot_eclipse_config_button.png" alt="Github Copilot Configure Tools button" width="300px">
@@ -224,7 +249,7 @@ Edit the MCP server JSON file as shown in the example below. Change the director
  ```
 
 <p>
-  <img src="docs/images/github_copilot_eclipse_config.png" alt="Github Copilot in Eclipe prefeferences" width="500px">
+  <img src="docs/images/github_copilot_eclipse_config.png" alt="Github Copilot in Eclipse preferences" width="500px">
 </p>
 
 After completing the configuration, ask Copilot to list the tools it has access to
@@ -242,4 +267,107 @@ or ask Copilot to use one of the tools
 <p>
   <img src="docs/images/github_copilot_chat_domain_tool_response.png" alt="Github Copilot MCP tool response" width="400px">
 </p>
-
+ 
+### Claude Code
+ 
+Add the server with the `claude mcp add` command. Everything after `--` is the command that starts the server.
+ 
+```bash
+# Available in all your projects
+claude mcp add --scope user abap-mcp-server -- uv --directory /path/to/abap-mcp-server run main.py
+```
+ 
+On Windows:
+ 
+```powershell
+claude mcp add --scope user abap-mcp-server -- uv --directory D:\Python\abap-mcp-server run main.py
+```
+ 
+Scopes:
+ 
+| Scope | Where it is stored | Who gets it |
+|-------|--------------------|-------------|
+| `local` (default) | `~/.claude.json`, under the current project | Only you, only in this project |
+| `user` | `~/.claude.json` | Only you, in every project |
+| `project` | `.mcp.json` in the project root | Everyone who clones the project |
+ 
+To share the server with your team through the project, create `.mcp.json` in the project root:
+ 
+```json
+{
+  "mcpServers": {
+    "abap-mcp-server": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["--directory", "/path/to/abap-mcp-server", "run", "main.py"]
+    }
+  }
+}
+```
+ 
+Optional: pass the connection settings from Claude Code instead of `.env`:
+ 
+```bash
+claude mcp add --scope user \
+  --env BASE_URL=https://vhcalnplci.dummy.nodomain:44300/sap/yaai/ \
+  --env SAP_USERNAME=<your-username> \
+  --env SAP_PASSWORD=<your-password> \
+  abap-mcp-server -- uv --directory /path/to/abap-mcp-server run main.py
+```
+ 
+Check the connection:
+ 
+```bash
+claude mcp list
+```
+ 
+or type `/mcp` inside a Claude Code session. `abap-mcp-server` should be listed as connected, with its tools.
+ 
+Claude Code asks for permission the first time each tool is used. You can allow read tools permanently, but consider keeping the approval prompt for tools that change the system (create/update/delete objects, SQL INSERT/UPDATE/DELETE, transport release).
+ 
+### Codex
+ 
+Add the server with the `codex mcp add` command:
+ 
+```bash
+codex mcp add abap-mcp-server -- uv --directory /path/to/abap-mcp-server run main.py
+```
+ 
+Or edit `~/.codex/config.toml` directly (or `.codex/config.toml` in a trusted project). This file is shared by the Codex CLI, the IDE extension and the ChatGPT desktop app.
+ 
+```toml
+[mcp_servers.abap-mcp-server]
+command = "uv"
+args = ["--directory", "/path/to/abap-mcp-server", "run", "main.py"]
+# SAP calls such as mass activation can take a while
+tool_timeout_sec = 120
+startup_timeout_sec = 30
+ 
+# Optional: instead of .env
+# [mcp_servers.abap-mcp-server.env]
+# BASE_URL = "https://vhcalnplci.dummy.nodomain:44300/sap/yaai/"
+# SAP_USERNAME = "<your-username>"
+# SAP_PASSWORD = "<your-password>"
+```
+ 
+On Windows, write paths in TOML with single quotes so backslashes are taken literally:
+ 
+```toml
+args = ["--directory", 'D:\Python\abap-mcp-server', "run", "main.py"]
+```
+ 
+Check the connection:
+ 
+```bash
+codex mcp list
+```
+ 
+or type `/mcp` inside the Codex TUI. Restart Codex after editing `config.toml`.
+ 
+### Troubleshooting
+ 
+- **Server does not start / shows as failed**: run the start command manually in a terminal. Most errors are a wrong path, uv not on the `PATH`, or dependencies not installed in `.venv`.
+- **`TypeError` about `NoneType` and `str` at startup**: `BASE_URL` is missing. Check `.env` or the environment variables.
+- **HTTP 401**: wrong SAP user or password.
+- **HTTP 403/404**: the ICF service under `BASE_URL` is not active or the path is wrong (check transaction `SICF`).
+- **Timeouts**: increase the client's tool timeout (Codex: `tool_timeout_sec`). The server itself waits up to 60 seconds for the SAP system.
