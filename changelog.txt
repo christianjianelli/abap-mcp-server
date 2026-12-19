@@ -28,6 +28,7 @@ Legend
 ! Include tools - Syntax check messages show the severity
 ! Include tools - The short description is optional in the update
 ! Include tools - Generated includes cannot be updated
++ Include tools - Includes of function groups can be read, updated, checked and activated
 ! Include tools - Reading a program refers to the program tools
 * Program and include tools - Unknown actions return an error instead of an empty response (requires the new version of class YCL_AAI_REST_PROGRAM_MCP and class YCL_AAI_REST_PROG_INCLUDE_MCP)
 * Function module tools - Syntax check no longer reports success when the check could not be executed or the function module does not exist (requires the new version of class YCL_AAI_FC_FUNC_MODULE_TOOLS)

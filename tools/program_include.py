@@ -32,6 +32,9 @@ async def read_include(name: str) -> str:
     The source code is returned in an abap code block, after the name, the description and, if there is exactly
     one, the main program of the include.
 
+    Includes of function groups can be read as well, e.g. LZFG_TESTTOP with the global data of function group
+    ZFG_TEST.
+
     Programs cannot be read with this tool. Use read_program instead.
 
     Args:
@@ -57,6 +60,8 @@ async def read_include(name: str) -> str:
 
 async def search_includes(package: str, name: str = "", description: str = "") -> str:
     """Returns a list of ABAP includes matching the search criteria.
+
+    Includes of function groups are not returned. Use read_function_group to find them.
 
     Args:
         package: The package containing the ABAP include.
@@ -123,6 +128,10 @@ async def update_include(includeUpdate: IncludeUpdate) -> str:
 
     To keep the current description, leave shortDescription empty.
 
+    Includes of function groups can be updated, except those managed by SAP (e.g. LZFG_TESTUXX) and those that
+    contain a function module (e.g. LZFG_TESTU01). Use update_function_module for function modules. Includes of
+    classes are not supported.
+
     Generated includes cannot be updated with this tool. SAP may also refuse the update, e.g. if the include is
     locked by a user or belongs to another system. If the update is refused, inform the user about the reason.
 
@@ -152,6 +161,9 @@ async def activate_include(name: str) -> str:
     """Activates the source code of an ABAP include.
 
     Syntax errors prevent the activation. Warnings do not, they are returned together with the result.
+
+    If an include of a function group was changed together with other objects of the function group, use
+    activate_function_group instead.
 
     Args:
         name: The name of the ABAP include to look up.
