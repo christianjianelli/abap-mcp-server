@@ -53,6 +53,7 @@ Legend
 * Function module and function group tools - Objects with invalid names are no longer created
 * Function module and function group tools - Unknown actions return an error instead of an empty response (requires the new version of class YCL_AAI_REST_FUNC_MODULE_MCP and class YCL_AAI_REST_FUNC_GROUP_MCP)
 * Transport request tools - The current transport request is found for programs with only the source code recorded (requires the new version of class YCL_AAI_FC_CTS_API)
++ Object version tools - Version history, reading and comparison of versions for programs, includes, classes, interfaces, function modules, database tables, structures, data elements, domains and table types (requires the new classes YCL_AAI_FC_VERSION_TOOLS and YCL_AAI_REST_VERSION_MCP)
 
 
 2026-12-18
