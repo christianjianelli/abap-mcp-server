@@ -1,6 +1,7 @@
 import httpx
 import os
 import uuid
+from typing import Optional
 
 from dotenv import load_dotenv
 from pydantic import BaseModel
@@ -13,7 +14,7 @@ class ProgramCreate(BaseModel):
 
 class ProgramUpdate(BaseModel):
     name: str
-    shortDescription: str
+    shortDescription: Optional[str] = ""
     transportRequest: str
     sourceCode: str
 
@@ -27,6 +28,10 @@ auth = httpx.BasicAuth(username=username, password=password)
 
 async def read_program(name: str) -> str:
     """Returns the source code of an ABAP program.
+
+    The source code is returned in an abap code block, after the name and the description of the program.
+
+    Includes cannot be read with this tool. Use read_include instead.
 
     Args:
         name: The name of the ABAP program to look up.
@@ -51,6 +56,8 @@ async def read_program(name: str) -> str:
 
 async def search_programs(package: str, name: str = "", description: str = "") -> str:
     """Returns a list of ABAP programs matching the search criteria.
+
+    Includes are not returned. Use search_includes instead.
 
     Args:
         package: The package containing the ABAP program.
@@ -78,6 +85,8 @@ async def search_programs(package: str, name: str = "", description: str = "") -
 async def create_program(programCreate: ProgramCreate) -> str:
     """Creates a new ABAP program.
 
+    The program is created without any logic. Afterwards, use update_program to add the source code.
+
     Args:
         programCreate: An instance of ProgramCreate containing the program details.
 
@@ -102,7 +111,18 @@ async def create_program(programCreate: ProgramCreate) -> str:
 
 
 async def update_program(programUpdate: ProgramUpdate) -> str:
-    """Updates an existing ABAP program.
+    """Updates the source code of an existing ABAP program.
+
+    sourceCode replaces the whole program, so it must contain the COMPLETE source code, not only the changed
+    parts. Before updating, read the program with read_program. Send only the source code, without the name, the
+    description and the code block markers returned by read_program.
+
+    The updated program is saved as inactive. Afterwards, use check_program_syntax and activate_program.
+
+    To keep the current description, leave shortDescription empty.
+
+    Generated programs cannot be updated with this tool. SAP may also refuse the update, e.g. if the program is
+    locked by a user or belongs to another system. If the update is refused, inform the user about the reason.
 
     Args:
         programUpdate: An instance of ProgramUpdate containing the updated program details.
@@ -129,6 +149,8 @@ async def update_program(programUpdate: ProgramUpdate) -> str:
 async def activate_program(name: str) -> str:
     """Activates the source code of an ABAP program.
 
+    Syntax errors prevent the activation. Warnings do not, they are returned together with the result.
+
     Args:
         name: The name of the ABAP program to look up.
 
@@ -152,6 +174,8 @@ async def activate_program(name: str) -> str:
     
 async def check_program_syntax(name: str) -> str:
     """Perform a syntax check on the source code of an ABAP program.
+
+    The inactive version is checked, if there is one. Otherwise, the active version is checked.
 
     Args:
         name: The name of the ABAP program to check.

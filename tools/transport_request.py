@@ -104,7 +104,7 @@ async def get_current_transport_request(object_type: str, object_name: str) -> s
     """Returns the current transport request (in modifiable state) for a given object.
 
     Args:
-        object_type: The type of the object (DOMA, DTEL, PROG, TABL, CLAS, INTF, FUGR, etc.).
+        object_type: The type of the object (DOMA, DTEL, PROG, REPS, TABL, CLAS, INTF, FUGR, etc.).
         object_name: The name of the object.
 
     Returns:

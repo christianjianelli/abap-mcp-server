@@ -8,6 +8,22 @@ Legend
 + : added
 - : removed
 
+2026-12-19
+-------------------
+
+* Program tools - Syntax check no longer reports a missing REPORT statement for programs without an inactive version (requires the new version of class YCL_AAI_FC_PROGRAM_TOOLS)
+* Program tools - Syntax check no longer reports success when the check could not be executed
+* Program tools - Lock errors and failed requests are reported with the reason returned by SAP
+* Program tools - Warnings no longer prevent the activation
+* Program tools - Descriptions fixed in the search
+* Program tools - Programs with a namespace are supported in all tools
+! Program tools - Syntax check messages show the severity
+! Program tools - The short description is optional in the update
+! Program tools - Generated programs cannot be updated
+! Program tools - Includes are no longer returned by the search. Reading an include refers to the include tools
+* Transport request tools - The current transport request is found for programs with only the source code recorded (requires the new version of class YCL_AAI_FC_CTS_API)
+
+
 2026-12-18
 -------------------
 
