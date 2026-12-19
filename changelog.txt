@@ -21,6 +21,15 @@ Legend
 ! Program tools - The short description is optional in the update
 ! Program tools - Generated programs cannot be updated
 ! Program tools - Includes are no longer returned by the search. Reading an include refers to the include tools
+* Include tools - Syntax check no longer reports existing includes as not found. Includes are checked together with a main program (requires the new version of class YCL_AAI_FC_INCLUDE_TOOLS)
+* Include tools - Lock errors and failed requests are reported with the reason returned by SAP
+* Include tools - Warnings no longer prevent the activation
+* Include tools - Names with a namespace are escaped in the requests
+! Include tools - Syntax check messages show the severity
+! Include tools - The short description is optional in the update
+! Include tools - Generated includes cannot be updated
+! Include tools - Reading a program refers to the program tools
+* Program and include tools - Unknown actions return an error instead of an empty response (requires the new version of class YCL_AAI_REST_PROGRAM_MCP and class YCL_AAI_REST_PROG_INCLUDE_MCP)
 * Transport request tools - The current transport request is found for programs with only the source code recorded (requires the new version of class YCL_AAI_FC_CTS_API)
 
 

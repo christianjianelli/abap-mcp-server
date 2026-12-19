@@ -1,6 +1,7 @@
 import httpx
 import os
 import uuid
+from typing import Optional
 
 from dotenv import load_dotenv
 from pydantic import BaseModel
@@ -13,7 +14,7 @@ class IncludeCreate(BaseModel):
 
 class IncludeUpdate(BaseModel):
     name: str
-    shortDescription: str
+    shortDescription: Optional[str] = ""
     transportRequest: str
     sourceCode: str
 
@@ -27,6 +28,11 @@ auth = httpx.BasicAuth(username=username, password=password)
 
 async def read_include(name: str) -> str:
     """Returns the source code of an ABAP include.
+
+    The source code is returned in an abap code block, after the name, the description and, if there is exactly
+    one, the main program of the include.
+
+    Programs cannot be read with this tool. Use read_program instead.
 
     Args:
         name: The name of the ABAP include to look up.
@@ -78,6 +84,9 @@ async def search_includes(package: str, name: str = "", description: str = "") -
 async def create_include(includeCreate: IncludeCreate) -> str:
     """Creates a new ABAP include.
 
+    The include is created without any logic. Afterwards, use update_include to add the source code and
+    update_program to add the INCLUDE statement to the main program.
+
     Args:
         includeCreate: An instance of IncludeCreate containing the include details.
 
@@ -102,7 +111,20 @@ async def create_include(includeCreate: IncludeCreate) -> str:
 
 
 async def update_include(includeUpdate: IncludeUpdate) -> str:
-    """Updates an existing ABAP include.
+    """Updates the source code of an existing ABAP include.
+
+    sourceCode replaces the whole include, so it must contain the COMPLETE source code, not only the changed
+    parts. Before updating, read the include with read_include. Send only the source code, without the name, the
+    description, the main program and the code block markers returned by read_include.
+
+    The updated include is saved as inactive. Afterwards, use check_include_syntax and activate_include.
+
+    Changing or removing existing declarations can break the programs that use the include.
+
+    To keep the current description, leave shortDescription empty.
+
+    Generated includes cannot be updated with this tool. SAP may also refuse the update, e.g. if the include is
+    locked by a user or belongs to another system. If the update is refused, inform the user about the reason.
 
     Args:
         includeUpdate: An instance of IncludeUpdate containing the updated include details.
@@ -129,6 +151,8 @@ async def update_include(includeUpdate: IncludeUpdate) -> str:
 async def activate_include(name: str) -> str:
     """Activates the source code of an ABAP include.
 
+    Syntax errors prevent the activation. Warnings do not, they are returned together with the result.
+
     Args:
         name: The name of the ABAP include to look up.
 
@@ -152,6 +176,9 @@ async def activate_include(name: str) -> str:
     
 async def check_include_syntax(name: str) -> str:
     """Perform a syntax check on the source code of an ABAP include.
+
+    The include is checked together with one of its main programs, so it must be used in a program. Messages that
+    refer to another object, e.g. the main program, show that object.
 
     Args:
         name: The name of the ABAP include to check.
