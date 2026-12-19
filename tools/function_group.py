@@ -27,6 +27,9 @@ auth = httpx.BasicAuth(username=username, password=password)
 async def read_function_group(name: str) -> str:
     """Returns the description, package and source code of an ABAP function group.
 
+    The source code is the main program of the function group, which contains only INCLUDE statements. Use
+    search_function_modules to find the function modules and read_function_module to read them.
+
     Args:
         name: The name of the ABAP function group to look up.
 
@@ -77,6 +80,8 @@ async def search_function_groups(package: str, name: str = "", description: str 
 async def create_function_group(functionGroupCreate: FunctionGroupCreate) -> str:
     """Creates a new ABAP function group.
 
+    The function group is created without function modules. Afterwards, use create_function_module to add them.
+
     Args:
         functionGroupCreate: An instance of FunctionGroupCreate containing the function group details.
 
@@ -100,7 +105,16 @@ async def create_function_group(functionGroupCreate: FunctionGroupCreate) -> str
         return response.text    
     
 async def update_function_group(functionGroupUpdate: FunctionGroupUpdate) -> str:
-    """Updates an existing ABAP function group.
+    """Updates the description of an existing ABAP function group.
+
+    Only the description can be updated. To change the source code of a function module, use
+    update_function_module.
+
+    The change may be saved as inactive. Afterwards, use activate_function_group.
+
+    Generated function groups cannot be updated with this tool. SAP may also refuse the update, e.g. if the
+    function group is locked by a user or belongs to another system. If the update is refused, inform the user
+    about the reason.
 
     Args:
         functionGroupUpdate: An instance of FunctionGroupUpdate containing the updated function group details.
@@ -127,6 +141,9 @@ async def update_function_group(functionGroupUpdate: FunctionGroupUpdate) -> str
 async def check_function_group_syntax(name: str) -> str:
     """Perform a syntax check on the source code of an ABAP function group.
 
+    The function modules and includes of the function group are checked as well, including inactive changes.
+    Messages that refer to one of them show that object.
+
     Args:
         name: The name of the ABAP function group to check.
 
@@ -149,10 +166,15 @@ async def check_function_group_syntax(name: str) -> str:
         return response.text    
     
 async def activate_function_group(name: str) -> str:
-    """Activates the source code of an ABAP function group.
+    """Activates an ABAP function group.
+
+    All inactive objects of the function group that were changed by the current user are activated, e.g. function
+    modules. Use it to activate several new function modules together.
+
+    Syntax errors prevent the activation. Warnings do not, they are returned together with the result.
 
     Args:
-        name: The name of the ABAP function group to look up.
+        name: The name of the ABAP function group to activate.
 
     Returns:
         A message indicating whether the activation was successful or not.

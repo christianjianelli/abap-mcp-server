@@ -30,6 +30,27 @@ Legend
 ! Include tools - Generated includes cannot be updated
 ! Include tools - Reading a program refers to the program tools
 * Program and include tools - Unknown actions return an error instead of an empty response (requires the new version of class YCL_AAI_REST_PROGRAM_MCP and class YCL_AAI_REST_PROG_INCLUDE_MCP)
+* Function module tools - Syntax check no longer reports success when the check could not be executed or the function module does not exist (requires the new version of class YCL_AAI_FC_FUNC_MODULE_TOOLS)
+* Function module tools - Activation is only reported when the function module is active. Warnings no longer prevent the activation
+* Function module tools - The description can be updated
+* Function module tools - Lock errors and failed requests are reported with the reason returned by SAP
+* Function module tools - Name and description are considered in the search
+* Function module tools - Function modules with a namespace are supported
+! Function module tools - Reading returns the inactive changes and the interface in the format required by the update
+! Function module tools - Syntax check messages show the severity and the object they refer to
+! Function module tools - The short description is optional in the update
+! Function module tools - Function modules of generated function groups cannot be updated
+! Function module tools - The search shows the function group
+* Function group tools - Syntax check and activation are executed (requires the new version of class YCL_AAI_FC_FUNC_GROUP_TOOLS and class YCL_AAI_REST_FUNC_GROUP_MCP)
+* Function group tools - The description can be updated
+* Function group tools - Failed requests are reported with the reason returned by SAP
+* Function group tools - Function groups without a description are no longer returned when searching by description
+* Function group tools - Function groups with a namespace are supported
+! Function group tools - The activation includes all inactive objects of the function group changed by the user
+! Function group tools - Syntax check messages show the severity and the object they refer to
+! Function group tools - Generated function groups cannot be updated
+* Function module and function group tools - Objects with invalid names are no longer created
+* Function module and function group tools - Unknown actions return an error instead of an empty response (requires the new version of class YCL_AAI_REST_FUNC_MODULE_MCP and class YCL_AAI_REST_FUNC_GROUP_MCP)
 * Transport request tools - The current transport request is found for programs with only the source code recorded (requires the new version of class YCL_AAI_FC_CTS_API)
 
 
