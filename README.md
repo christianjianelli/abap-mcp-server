@@ -37,8 +37,8 @@ sequenceDiagram
   - Manage translations for domain descriptions and fixed values
 
 - **Data Elements**
-  - Read, search, create, update data elements with built-in types or domain references
-  - Manage translations for data element labels
+  - Read, search, create, update, activate data elements with built-in types or domain references
+  - Manage translations for data element descriptions and labels
 
 - **Structures**
   - Read, search, create, update structures

@@ -27,6 +27,25 @@ Legend
 ! Domain tools - Reading shows inactive changes, output length, sign, conversion routine and value table
 + Domain tools - Upper limit of fixed values (value ranges)
 + Domain tools - Activation of domains
+* Data element tools - Reading a translation returns the texts instead of an empty response (requires the new version of class YCL_AAI_FC_DATA_ELEMENT_TOOLS and class YCL_AAI_REST_DATA_ELEMENT_MCP)
+* Data element tools - The heading is translated with its own text instead of the short description
+* Data element tools - Translating some of the texts no longer deletes the translations of the other ones
+* Data element tools - Translations are no longer read from or written to the wrong language, e.g. Italian instead of Indonesian
+* Data element tools - Unknown languages and unknown actions return an error
+* Data element tools - The update no longer resets the decimals when only the description is changed
+* Data element tools - The update keeps inactive changes instead of overwriting them
+* Data element tools - A built-in type replaces the domain and vice versa
+* Data element tools - The output length is calculated by SAP
+* Data element tools - Activation errors and warnings are returned with the reasons given by SAP
+* Data element tools - Package, name and domain are checked before the data element is created
+* Data element tools - The search no longer shows the data of another data element when a description is missing
+! Data element tools - Only the fields to be changed are required in the update. The other ones are kept unchanged
+! Data element tools - Data type and length are not required if a domain is used
+! Data element tools - Field lengths are validated, including the maximum label lengths in translations
+! Data element tools - Generated and SAP data elements cannot be updated
+! Data element tools - The update is refused if the data element cannot be added to the transport request
+! Data element tools - Reading shows inactive changes, reference types, search help, parameter ID, default component name and change document flag
++ Data element tools - Activation of data elements
 
 2026-12-19
 -------------------
