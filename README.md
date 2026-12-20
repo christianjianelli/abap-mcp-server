@@ -81,9 +81,9 @@ There are no tools to delete objects. Delete them in the SAP system.
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | Domain, including fixed values and value ranges | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Data element, with built-in type or domain | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Structure | ✓ | ✓ | ✓ | ✓ | | |
-| Database table | ✓ | ✓ | ✓ | ✓ | | |
-| Table type | ✓ | ✓ | ✓ | ✓ | | |
+| Structure | ✓ | ✓ | ✓ | ✓ | | ✓ |
+| Database table | ✓ | ✓ | ✓ | ✓ | | ✓ |
+| Table type | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | CDS view | ✓ | ✓ | ✓ | ✓ | | |
 
 ### Messages

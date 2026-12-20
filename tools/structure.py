@@ -164,10 +164,40 @@ async def update_structure(structure: StructureUpdate) -> str:
         
         return response.text
 
+async def activate_structure(name: str) -> str:
+    """Activates an ABAP structure with inactive changes.
+
+    create_structure and update_structure already activate the structure. Use this tool only if a structure
+    is inactive, e.g. because a previous activation failed.
+
+    If the activation fails, the reasons are returned.
+
+    Args:
+        name: The name of the structure to activate.
+
+    Returns:
+        A message indicating whether the activation was successful or not.
+    """
+
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+
+        try:
+
+            response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
+
+        except httpx.RequestError as e:
+            return f"Error: {e!r}"
+
+        if response.is_error:
+            return f"Error: {response.status_code} - {response.reason_phrase}"
+
+        return response.text
+
 def get_tools():
     return [
         ("read_structure", read_structure),
         ("search_structures", search_structures),
         ("create_structure", create_structure),
         ("update_structure", update_structure),
+        ("activate_structure", activate_structure),
     ]

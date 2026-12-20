@@ -167,10 +167,40 @@ async def update_database_table(table: DatabaseTableUpdate) -> str:
         
         return response.text
 
+async def activate_database_table(name: str) -> str:
+    """Activates an ABAP database table with inactive changes.
+
+    create_database_table and update_database_table already activate the database table. Use this tool only if a database table
+    is inactive, e.g. because a previous activation failed.
+
+    If the activation fails, the reasons are returned.
+
+    Args:
+        name: The name of the database table to activate.
+
+    Returns:
+        A message indicating whether the activation was successful or not.
+    """
+
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+
+        try:
+
+            response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
+
+        except httpx.RequestError as e:
+            return f"Error: {e!r}"
+
+        if response.is_error:
+            return f"Error: {response.status_code} - {response.reason_phrase}"
+
+        return response.text
+
 def get_tools():
     return [
         ("read_database_table", read_database_table),
         ("search_database_tables", search_database_tables),
         ("create_database_table", create_database_table),
         ("update_database_table", update_database_table),
+        ("activate_database_table", activate_database_table),
     ]

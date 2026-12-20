@@ -140,10 +140,40 @@ async def update_table_type(table_type: TableTypeUpdate) -> str:
         
         return response.text
 
+async def activate_table_type(name: str) -> str:
+    """Activates an ABAP table type with inactive changes.
+
+    create_table_type and update_table_type already activate the table type. Use this tool only if a table type
+    is inactive, e.g. because a previous activation failed.
+
+    If the activation fails, the reasons are returned.
+
+    Args:
+        name: The name of the table type to activate.
+
+    Returns:
+        A message indicating whether the activation was successful or not.
+    """
+
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+
+        try:
+
+            response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
+
+        except httpx.RequestError as e:
+            return f"Error: {e!r}"
+
+        if response.is_error:
+            return f"Error: {response.status_code} - {response.reason_phrase}"
+
+        return response.text
+
 def get_tools():
     return [
         ("read_table_type", read_table_type),
         ("search_table_types", search_table_types),
         ("create_table_type", create_table_type),
         ("update_table_type", update_table_type),
+        ("activate_table_type", activate_table_type),
     ]
