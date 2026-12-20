@@ -50,6 +50,7 @@ Legend
 + Database table, structure and table type tools - Activation of database tables, structures and table types (requires the new version of class YCL_AAI_REST_DB_TABLE_MCP, class YCL_AAI_REST_STRUCTURE_MCP, class YCL_AAI_REST_TABLE_TYPE_MCP, class YCL_AAI_FC_TABLE_TOOLS, class YCL_AAI_FC_STRUCTURE_TOOLS, class YCL_AAI_FC_TABLE_TYPE_TOOLS and class YCL_AAI_FC_DDIC_TOOLS_UTIL)
 ! Database table, structure and table type tools - The reasons are returned if the activation fails after creating or updating (requires the same classes)
 * Transport request tools - The current transport request is found for tables, structures, table types, domains and data elements with only the definition recorded (requires the new version of class YCL_AAI_FC_CTS_API)
+! Database table and structure tools - Tables and structures with nested structures cannot be updated (requires the same classes)
 - CDS view tools - Deletion of CDS views
 - Message tools - Deletion of messages
 

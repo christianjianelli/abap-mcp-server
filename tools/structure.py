@@ -138,7 +138,7 @@ async def update_structure(structure: StructureUpdate) -> str:
     refTable is the reference table of a currency/quantity field; if empty while refField is set, the
     structure itself is used as reference table.
 
-    Structures with includes (.INCLUDE / .APPEND) cannot be updated with this tool.
+    Structures with includes (.INCLUDE / .APPEND) or nested structures cannot be updated with this tool.
     Foreign keys and search help assignments of the remaining fields are preserved, but cannot be changed
     with this tool.
 

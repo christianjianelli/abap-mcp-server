@@ -142,6 +142,8 @@ async def update_database_table(table: DatabaseTableUpdate) -> str:
 
     Set notNull to true for every field that is currently NOT NULL, otherwise the flag is removed from the field.
     
+    Tables with includes (.INCLUDE / .APPEND) or nested structures cannot be updated with this tool.
+
     Foreign keys and search help assignments of the remaining fields are preserved, but cannot be changed
     with this tool.
 
