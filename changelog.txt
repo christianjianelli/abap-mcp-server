@@ -8,6 +8,12 @@ Legend
 + : added
 - : removed
 
+2026-12-20
+-------------------
+
++ Authorization check for all tools that call the SAP system (requires the new version of class YCL_AAI_REST_HANDLER and the new authorization object YAAI_MCP). Users without the authorization get the error 403
+* Domain tools - The translation is sent with the correct HTTP method (PUT instead of POST)
+
 2026-12-19
 -------------------
 

@@ -158,7 +158,7 @@ async def translate_domain(domain: DomainTranslate) -> str:
 
         try:
     
-            response = await client.post(url + "/set_translation?r=" + str(uuid.uuid4()), json=domain.model_dump())
+            response = await client.put(url + "/set_translation?r=" + str(uuid.uuid4()), json=domain.model_dump())
     
         except httpx.RequestError as e:
             return f"Error: {e!r}"

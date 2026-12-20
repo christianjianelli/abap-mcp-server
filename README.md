@@ -113,6 +113,22 @@ sequenceDiagram
   - Mass activation of objects passing a list of objects or a transport request
   - List the object types supported for mass activation
 
+## Authorizations
+
+Every tool that calls the SAP system requires an authorization for the authorization object `YAAI_MCP`. The check is done centrally in class `YCL_AAI_REST_HANDLER`, for the SAP user configured in `SAP_USERNAME`.
+
+The object has only the field `ACTVT` (activity). The authorization is valid for all tools, it cannot be restricted to single tools:
+
+| Activity | Description | Operations |
+|----------|-------------|------------|
+| `01` | Create | Create objects, messages and transport requests, SQL INSERT |
+| `02` | Change | Update, translate, delete and activate objects, change and release transport requests, SQL UPDATE and DELETE |
+| `03` | Display | Read and search, syntax check, version history, SQL queries |
+
+Add the object to a role in transaction `PFCG`, generate the profile and assign the role to the user. A user with activity `03` only has read-only access. Without the required activity, the tools return the error 403.
+
+This check does not replace the standard SAP authorizations (e.g. `S_DEVELOP` and `S_TRANSPRT`), which the user still needs. The SQL tools additionally require the whitelists described below.
+
 ## SQL Tools Security
 
 The SQL tools never accept raw SQL text. Conditions and values are sent as structured data, validated against the ABAP Dictionary and escaped in the SAP system.
@@ -379,5 +395,6 @@ or type `/mcp` inside the Codex TUI. Restart Codex after editing `config.toml`.
 - **Server does not start / shows as failed**: run the start command manually in a terminal. Most errors are a wrong path, uv not on the `PATH`, or dependencies not installed in `.venv`.
 - **`TypeError` about `NoneType` and `str` at startup**: `BASE_URL` is missing. Check `.env` or the environment variables.
 - **HTTP 401**: wrong SAP user or password.
-- **HTTP 403/404**: the ICF service under `BASE_URL` is not active or the path is wrong (check transaction `SICF`).
+- **HTTP 403 with "No authorization for the ABAP MCP tools"**: the SAP user has no authorization for object `YAAI_MCP` with the activity shown in the message. See [Authorizations](#authorizations).
+- **Other HTTP 403/404**: the ICF service under `BASE_URL` is not active or the path is wrong (check transaction `SICF`). The SQL tools also return 403 if the table is not on the whitelist.
 - **Timeouts**: increase the client's tool timeout (Codex: `tool_timeout_sec`). The server itself waits up to 60 seconds for the SAP system.
