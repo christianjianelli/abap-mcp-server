@@ -33,8 +33,8 @@ sequenceDiagram
 ### ABAP Dictionary (DDIC) Management
 
 - **Domains**
-  - Read, search, create, update domains
-  - Manage translations for domain fixed values
+  - Read, search, create, update, activate domains, including fixed values and value ranges
+  - Manage translations for domain descriptions and fixed values
 
 - **Data Elements**
   - Read, search, create, update data elements with built-in types or domain references

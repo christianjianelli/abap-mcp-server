@@ -13,6 +13,20 @@ Legend
 
 + Authorization check for all tools that call the SAP system (requires the new version of class YCL_AAI_REST_HANDLER and the new authorization object YAAI_MCP). Users without the authorization get the error 403
 * Domain tools - The translation is sent with the correct HTTP method (PUT instead of POST)
+* Domain tools - Translations are no longer read from or written to the wrong language, e.g. Italian instead of Indonesian (requires the new version of class YCL_AAI_FC_DOMAIN_TOOLS, class YCL_AAI_REST_DOMAIN_MCP and structure YST_AAI_FC_DOMAIN_FIXED_VAL)
+* Domain tools - Unknown languages, fixed values that do not exist and unknown actions return an error
+* Domain tools - The update keeps inactive changes instead of overwriting them
+* Domain tools - The output length is calculated by SAP when the type, length or decimals are changed
+* Domain tools - The update can set the decimals to 0 and remove all fixed values
+* Domain tools - Activation errors and warnings are returned with the reasons given by SAP
+* Domain tools - Package and name are checked before the domain is created
+* Domain tools - The search no longer shows the data of another domain when a description is missing
+! Domain tools - Only the fields to be changed are required in the update. The other ones are kept unchanged
+! Domain tools - Generated domains, SAP domains and domains with fixed value appends cannot be updated
+! Domain tools - The update is refused if the domain cannot be added to the transport request
+! Domain tools - Reading shows inactive changes, output length, sign, conversion routine and value table
++ Domain tools - Upper limit of fixed values (value ranges)
++ Domain tools - Activation of domains
 
 2026-12-19
 -------------------
