@@ -118,36 +118,10 @@ async def update_cds_view(cds: CdsUpdate) -> str:
         except httpx.RequestError as e:
             return f"Error: {e!r}"
 
-async def delete_cds_view(name: str, transport_request: str) -> str:
-    """Deletes a CDS view.
-
-    Args:
-        name: The name of the CDS view to delete.
-        transport_request: The transport request associated with the CDS view to delete.
-
-    Returns:
-        A message indicating the result of the operation.
-    """
-    
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
-
-        try:
-    
-            response = await client.delete(url, params={"name": name, "transport_request": transport_request, "r": str(uuid.uuid4())})
-
-            if response.is_error:
-                return f"Error: {response.status_code} - {response.reason_phrase}"
-            
-            return response.text
-
-        except httpx.RequestError as e:
-            return f"Error: {e!r}"
-
 def get_tools():
     return [
         ("create_cds_view", create_cds_view),
         ("read_cds_view", read_cds_view),
         ("search_cds_views", search_cds_views),
         ("update_cds_view", update_cds_view),
-        ("delete_cds_view", delete_cds_view),
     ]

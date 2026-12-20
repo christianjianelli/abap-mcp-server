@@ -125,37 +125,10 @@ async def translate_message(translateMessage: TranslateMessage) -> str:
         
         return response.text
     
-async def delete_message(messageClass: str, messageNumber: int, transportRequest: str) -> str:
-
-    """Deletes an existing message in the SAP system based on the provided information.
-
-    Args:
-        messageClass: The class of the message to delete.
-        messageNumber: The number of the message to delete.
-        transportRequest: The transport request associated with the message.
-
-    Returns:
-        A string indicating the result of the delete operation.
-    """
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
-
-        try:
-    
-            response = await client.delete(url, params={"message_class": messageClass, "message_number": messageNumber, "transport_request": transportRequest})
-    
-        except httpx.RequestError as e:
-            return f"Error: {e!r}"
-        
-        if response.is_error:
-            return f"Error: {response.status_code} - {response.reason_phrase}"
-        
-        return response.text
-    
 def get_tools():
     return [
         ("create_message", create_message),
         ("read_message", read_message),
         ("update_message", update_message),
-        ("delete_message", delete_message),
         ("translate_message", translate_message),
     ]

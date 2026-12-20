@@ -46,6 +46,9 @@ Legend
 ! Data element tools - The update is refused if the data element cannot be added to the transport request
 ! Data element tools - Reading shows inactive changes, reference types, search help, parameter ID, default component name and change document flag
 + Data element tools - Activation of data elements
++ Transaction tools - Read, search, create (report and dialog transactions) and translate transactions (requires the classes YCL_AAI_FC_TRANSACTION_TOOLS and YCL_AAI_REST_TRANSACTION_MCP)
+- CDS view tools - Deletion of CDS views
+- Message tools - Deletion of messages
 
 2026-12-19
 -------------------

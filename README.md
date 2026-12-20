@@ -1,9 +1,34 @@
-# abap-mcp-server
-ABAP AI tools - ABAP MCP Server
+[![License](https://img.shields.io/github/license/christianjianelli/abap-mcp-server)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
 
-This repository contains a lightweight MCP server written in Python. It exposes the ABAP MCP tools from the ABAP AI tools so they can be used through an MCP-compatible client.
+# ABAP AI tools - ABAP MCP Server
 
-## Architecture
+Let AI assistants such as GitHub Copilot, Claude Code and Codex work directly with your SAP development system: read and write ABAP code, manage dictionary objects, compare versions, handle transports and more.
+
+This repository is the client side of the solution: a lightweight MCP server written in Python that runs on your computer. It makes the REST endpoints of the [ABAP AI tools - MCP tools](https://github.com/christianjianelli/yaai_mcp) available to any client that supports the Model Context Protocol (MCP). It is part of the [ABAP AI tools](https://github.com/christianjianelli/yaai) ecosystem.
+
+Once it is set up, you can ask your assistant things like:
+
+- "Read class `ZCL_ORDER_API` and explain what it does."
+- "Create a domain and a data element for the order status, with the fixed values Open, Released and Closed."
+- "What changed in program `ZORDER_REPORT` between the active version and the previous one?"
+- "Activate all objects in my transport request."
+
+> [!WARNING]
+> These tools can change code and dictionary objects, modify table data and release transport requests. Use them in development systems only, and read [Security](#security) before you start.
+
+## Contents
+
+- [How it works](#how-it-works)
+- [Available tools](#available-tools)
+- [Getting started](#getting-started)
+- [Configure your MCP client](#configure-your-mcp-client)
+- [Security](#security)
+- [Troubleshooting](#troubleshooting)
+- [Help and feedback](#help-and-feedback)
+- [License](#license)
+
+## How it works
 
 ```mermaid
 sequenceDiagram
@@ -28,158 +53,85 @@ sequenceDiagram
     S-->>C: MCP Response
 ```
 
-## Available Tools
+| Component | Role |
+|---|---|
+| **abap-mcp-server** (this repository) | Python MCP server that runs on your computer and is started by the MCP client |
+| [yaai](https://github.com/christianjianelli/yaai) | Base package, with the ICF service `/sap/yaai` and the REST handler |
+| [yaai_mcp](https://github.com/christianjianelli/yaai_mcp) | REST endpoints, one class per tool area |
+| [yaai_fc](https://github.com/christianjianelli/yaai_fc) | Classes that carry out the work in the SAP system |
 
-### ABAP Dictionary (DDIC) Management
+## Available tools
 
-- **Domains**
-  - Read, search, create, update, activate domains, including fixed values and value ranges
-  - Manage translations for domain descriptions and fixed values
+There are no tools to delete objects. Delete them in the SAP system.
 
-- **Data Elements**
-  - Read, search, create, update, activate data elements with built-in types or domain references
-  - Manage translations for data element descriptions and labels
+### ABAP code
 
-- **Structures**
-  - Read, search, create, update structures
+| Object | Read | Search | Create | Update | Check | Activate |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Class | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Interface | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Program | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Include | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Function group | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Function module | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-- **Tables**
-  - Read, search, create, update transparent tables
+### ABAP Dictionary and CDS
 
-- **Table Types**
-  - Read, search, create, update table types
+| Object | Read | Search | Create | Update | Translate | Activate |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Domain, including fixed values and value ranges | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Data element, with built-in type or domain | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Structure | ✓ | ✓ | ✓ | ✓ | | |
+| Database table | ✓ | ✓ | ✓ | ✓ | | |
+| Table type | ✓ | ✓ | ✓ | ✓ | | |
+| CDS view | ✓ | ✓ | ✓ | ✓ | | |
 
-- **CDS views**
-  - Read, search, create, update, delete CDS views
+### Messages
 
-### SQL Tools
+| Object | Read | Create | Update | Translate |
+|---|:-:|:-:|:-:|:-:|
+| Message class | ✓ | ✓ | ✓ | |
+| Message | ✓ | ✓ | ✓ | ✓ |
 
-- **SQL**
-  - Perform SELECT, INSERT, UPDATE and DELETE statements on the SAP system
-  - See [SQL Tools Security](#sql-tools-security) for the required setup
+### Transactions
 
-### ABAP Coding
+| Object | Read | Search | Create | Translate |
+|---|:-:|:-:|:-:|:-:|
+| Transaction (report or dialog) | ✓ | ✓ | ✓ | ✓ |
 
-- **ABAP Class**
-  - Read, search, create, update, check, activate ABAP Classes
+### Activation, versions, transports, SQL and user
 
-- **ABAP Interface**
-  - Read, search, create, update, check, activate ABAP Interfaces
+| Area | What you can do |
+|---|---|
+| Mass activation | Activate a list of objects or all objects in a transport request, and list the supported object types |
+| Version history | List the versions of an object, read any of them (source code, or the definition of a dictionary object as text) and compare two versions as a unified diff. Supports programs, includes, classes, interfaces, function modules, tables, structures, data elements, domains and table types |
+| Transport requests | Create, read, search, change the description, release, and find the current modifiable request of an object |
+| SQL | SELECT, INSERT, UPDATE and DELETE on [whitelisted tables](#sql-tools-security) |
+| Current user | Get the username configured for the SAP connection |
 
-- **ABAP Function Group**
-  - Read, search, create, update, check, activate ABAP function groups
+The parts of a class (sections, methods, local includes) and the technical settings of a database table have separate versions, as in the SAP version management.
 
-- **ABAP Function Module**
-  - Read, search, create, update, check, activate ABAP function modules
+## Getting started
 
-- **ABAP Program and Include** 
-  - Read, search, create, update, check, activate ABAP programs and includes 
+### 1. Check the requirements
 
-### Version History
+- An SAP development system with ABAP 7.52 or higher
+- Python 3.10 or higher
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), to use the client examples as written. If you don't use uv, see [How the client starts the server](#prerequisite-how-the-client-starts-the-server)
 
-- **Object Versions**
-  - List the versions of programs, includes, classes, interfaces and function modules
-  - List the versions of dictionary objects: database tables, structures, data elements, domains and table types
-  - Read the source code of a version, or the definition of a dictionary object as text
-  - Compare two versions (unified diff, generated by the MCP server)
-  - The parts of a class (sections, methods, local includes) have separate versions, as in the SAP version management
-  - The technical settings of a database table also have separate versions
+### 2. Install the ABAP packages
 
-### Transport Management
+Install the packages in the SAP system in this order:
 
-- **Transport Requests**
-  - Create workbench and customizing requests
-  - Search and read transport request details
-  - Find the current modifiable request assigned to an object
-  - Change a transport request description
-  - Release transport requests
+1. [yaai](https://github.com/christianjianelli/yaai) - ABAP AI tools
+2. [yaai_fc](https://github.com/christianjianelli/yaai_fc) - Function Calling Library
+3. [yaai_mcp](https://github.com/christianjianelli/yaai_mcp) - MCP tools
 
-### User Information
+Then [check the REST service](https://github.com/christianjianelli/yaai_mcp#3-check-the-rest-service) and give your SAP user the [authorization for the tools](#authorizations).
 
-- **Current User**
-  - Get the username configured for the SAP connection
+<a id="installation"></a>
 
-### Messages and Message Classes
-
-- **Message Classes**
-  - Read, create, update message classes
-
-- **Messages**
-  - Read, create, update, translate, delete messages
-
-### ABAP Mass Activation
-
-- **ABAP Mass Activation**
-  - Mass activation of objects passing a list of objects or a transport request
-  - List the object types supported for mass activation
-
-## Authorizations
-
-Every tool that calls the SAP system requires an authorization for the authorization object `YAAI_MCP`. The check is done centrally in class `YCL_AAI_REST_HANDLER`, for the SAP user configured in `SAP_USERNAME`.
-
-The object has only the field `ACTVT` (activity). The authorization is valid for all tools, it cannot be restricted to single tools:
-
-| Activity | Description | Operations |
-|----------|-------------|------------|
-| `01` | Create | Create objects, messages and transport requests, SQL INSERT |
-| `02` | Change | Update, translate, delete and activate objects, change and release transport requests, SQL UPDATE and DELETE |
-| `03` | Display | Read and search, syntax check, version history, SQL queries |
-
-Add the object to a role in transaction `PFCG`, generate the profile and assign the role to the user. A user with activity `03` only has read-only access. Without the required activity, the tools return the error 403.
-
-This check does not replace the standard SAP authorizations (e.g. `S_DEVELOP` and `S_TRANSPRT`), which the user still needs. The SQL tools additionally require the whitelists described below.
-
-## SQL Tools Security
-
-The SQL tools never accept raw SQL text. Conditions and values are sent as structured data, validated against the ABAP Dictionary and escaped in the SAP system.
-
-These tools are meant for development systems only. Never transport them to a production system.
-
-A table can only be accessed if it is on the whitelist of the operation. The whitelists are selection options (type `S`) in table `TVARVC` (transaction `STVARV`):
-
-- `YAAI_MCP_SQL_READ_WHITELIST`
-- `YAAI_MCP_SQL_INSERT_WHITELIST`
-- `YAAI_MCP_SQL_UPDATE_WHITELIST`
-- `YAAI_MCP_SQL_DELETE_WHITELIST`
-
-The entries are evaluated as an ABAP range:
-
-| Sign | Option | Low | High | Effect |
-|------|--------|-----|------|--------|
-| `I` | `EQ` | `SFLIGHT` | | Allows a single table |
-| `I` | `CP` | `Z*` | | Allows all tables that match the pattern |
-| `I` | `BT` | `ZA` | `ZC` | Allows all names from `ZA` to `ZC` in alphabetical order (`ZC_ORDERS` is not included) |
-| `E` | `EQ` | `USR02` | | Excludes a table, even if another entry allows it |
-
-Wildcards require the option `CP`. With `EQ`, `Z*` is taken literally. If a whitelist does not exist or has no entry with sign `I`, access is denied.
-
-Changes to `TVARVC` itself are always rejected.
-
-Limits: a query returns at most 1000 records (default 100). UPDATE and DELETE require at least one condition and change at most 100 records per call.
-
-## Installation
-
-### Prerequisites
-
-The ABAP system must have the following packages installed:
-
- - **[ABAP AI tools](https://github.com/christianjianelli/yaai)**
- - **[ABAP AI tools - Function Calling](https://github.com/christianjianelli/yaai_fc)**
- - **[ABAP AI tools - MCP tools](https://github.com/christianjianelli/yaai_mcp)**
-
-```mermaid
-graph RL
-    A[ABAP AI tools - Function Calling] --> B[ABAP AI tools]
-    C[ABAP AI tools - MCP tools] --> A[ABAP AI tools - Function Calling]
-    C[ABAP AI tools - MCP tools] --> B[ABAP AI tools]
-    D[abap-mcp-server] --> C[ABAP AI tools - MCP tools]
-```
-
-You also need a working Python environment that can install the packages from `requirements.txt`.
-
-To use the client examples as written, install [uv](https://docs.astral.sh/uv/getting-started/installation/). If you don't use uv, see [How the client starts the server](#prerequisite-how-the-client-starts-the-server) for running the server directly with the venv's Python.
-
-### Installation Steps
+### 3. Install the server
 
 1. Clone the repository:
 
@@ -212,7 +164,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-4. Create a `.env` file in the project root and configure the connection to your ABAP backend:
+### 4. Configure the SAP connection
+
+Create a `.env` file in the project root and configure the connection to your ABAP backend:
 
 ```env
 BASE_URL=https://vhcalnplci.dummy.nodomain:44300/sap/yaai/
@@ -221,6 +175,12 @@ SAP_PASSWORD=<your-password>
 ```
 
 `BASE_URL` is used as the prefix for the individual MCP tool endpoints. Update the host (https://vhcalnplci.dummy.nodomain) and port (44300) to match your ABAP server.
+
+### 5. Connect your MCP client
+
+Follow the instructions for your client in [Configure your MCP client](#configure-your-mcp-client).
+
+To test the connection, ask your assistant: "Read the domain `MANDT`."
 
 ## Configure your MCP client
  
@@ -234,7 +194,7 @@ The examples below use [uv](https://docs.astral.sh/uv/getting-started/installati
 uv --directory /path/to/abap-mcp-server run main.py
 ```
  
-If you don't use uv, point the client straight at the Python of the virtual environment you created in step 2:
+If you don't use uv, point the client straight at the Python of the virtual environment you created in [Install the server](#installation):
  
 - macOS/Linux: `/path/to/abap-mcp-server/.venv/bin/python /path/to/abap-mcp-server/main.py`
 - Windows: `D:\Python\abap-mcp-server\.venv\Scripts\python.exe D:\Python\abap-mcp-server\main.py`
@@ -349,7 +309,7 @@ claude mcp list
  
 or type `/mcp` inside a Claude Code session. `abap-mcp-server` should be listed as connected, with its tools.
  
-Claude Code asks for permission the first time each tool is used. You can allow read tools permanently, but consider keeping the approval prompt for tools that change the system (create/update/delete objects, SQL INSERT/UPDATE/DELETE, transport release).
+Claude Code asks for permission the first time each tool is used. You can allow read tools permanently, but consider keeping the approval prompt for tools that change the system (create/update objects, SQL INSERT/UPDATE/DELETE, transport release).
  
 ### Codex
  
@@ -389,12 +349,72 @@ codex mcp list
 ```
  
 or type `/mcp` inside the Codex TUI. Restart Codex after editing `config.toml`.
- 
-### Troubleshooting
- 
+
+## Security
+
+- **Use development systems only.** Never transport the ABAP packages to a production system.
+- **Use a user with limited authorizations.** All requests run with the SAP user configured in `SAP_USERNAME`.
+- **Protect the password.** It is stored in plain text in `.env`. Don't commit it to Git.
+- **Use a trusted network.** The server does not verify the TLS certificate of the SAP system.
+- **Keep approval prompts on.** Let your MCP client ask before it runs tools that change the system, especially SQL changes and transport releases.
+
+### Authorizations
+
+Every tool that calls the SAP system requires an authorization for the authorization object `YAAI_MCP`. The check is done centrally in class `YCL_AAI_REST_HANDLER`, for the SAP user configured in `SAP_USERNAME`.
+
+The object has only the field `ACTVT` (activity). The authorization is valid for all tools, it cannot be restricted to single tools:
+
+| Activity | Description | Operations |
+|----------|-------------|------------|
+| `01` | Create | Create objects, messages and transport requests, SQL INSERT |
+| `02` | Change | Update, translate and activate objects, change and release transport requests, SQL UPDATE and DELETE |
+| `03` | Display | Read and search, syntax check, version history, SQL queries |
+
+Add the object to a role in transaction `PFCG`, generate the profile and assign the role to the user. A user with activity `03` only has read-only access. Without the required activity, the tools return the error 403.
+
+This check does not replace the standard SAP authorizations (e.g. `S_DEVELOP` and `S_TRANSPRT`), which the user still needs. The SQL tools additionally require the whitelists described below.
+
+### SQL tools security
+
+The SQL tools never accept raw SQL text. Conditions and values are sent as structured data, validated against the ABAP Dictionary and escaped in the SAP system.
+
+A table can only be accessed if it is on the whitelist of the operation. The whitelists are selection options (type `S`) in table `TVARVC` (transaction `STVARV`):
+
+- `YAAI_MCP_SQL_READ_WHITELIST`
+- `YAAI_MCP_SQL_INSERT_WHITELIST`
+- `YAAI_MCP_SQL_UPDATE_WHITELIST`
+- `YAAI_MCP_SQL_DELETE_WHITELIST`
+
+The entries are evaluated as an ABAP range:
+
+| Sign | Option | Low | High | Effect |
+|------|--------|-----|------|--------|
+| `I` | `EQ` | `SFLIGHT` | | Allows a single table |
+| `I` | `CP` | `Z*` | | Allows all tables that match the pattern |
+| `I` | `BT` | `ZA` | `ZC` | Allows all names from `ZA` to `ZC` in alphabetical order (`ZC_ORDERS` is not included) |
+| `E` | `EQ` | `USR02` | | Excludes a table, even if another entry allows it |
+
+Wildcards require the option `CP`. With `EQ`, `Z*` is taken literally. If a whitelist does not exist or has no entry with sign `I`, access is denied.
+
+Changes to `TVARVC` itself are always rejected.
+
+Limits: a query returns at most 1000 records (default 100). UPDATE and DELETE require at least one condition and change at most 100 records per call.
+
+## Troubleshooting
+
 - **Server does not start / shows as failed**: run the start command manually in a terminal. Most errors are a wrong path, uv not on the `PATH`, or dependencies not installed in `.venv`.
 - **`TypeError` about `NoneType` and `str` at startup**: `BASE_URL` is missing. Check `.env` or the environment variables.
 - **HTTP 401**: wrong SAP user or password.
 - **HTTP 403 with "No authorization for the ABAP MCP tools"**: the SAP user has no authorization for object `YAAI_MCP` with the activity shown in the message. See [Authorizations](#authorizations).
 - **Other HTTP 403/404**: the ICF service under `BASE_URL` is not active or the path is wrong (check transaction `SICF`). The SQL tools also return 403 if the table is not on the whitelist.
 - **Timeouts**: increase the client's tool timeout (Codex: `tool_timeout_sec`). The server itself waits up to 60 seconds for the SAP system.
+
+## Help and feedback
+
+Found a bug, have a question or want to suggest an improvement? Please open a [GitHub issue](https://github.com/christianjianelli/abap-mcp-server/issues). Describe what you were trying to do and what happened instead.
+
+See the [changelog](changelog.txt) for recent changes.
+
+## License
+
+Released under the [MIT License](LICENSE). The software is provided "as is", without warranty of any kind.
