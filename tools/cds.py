@@ -70,13 +70,13 @@ async def read_cds_view(name: str) -> str:
         except httpx.RequestError as e:
             return f"Error: {e!r}"
 
-async def search_cds_views(name: str = "", package: str = "", shortDescription: str = "") -> str:
+async def search_cds_views(package: str, name: str = "", shortDescription: str = "") -> str:
     """Returns a list of CDS views matching the search criteria.
 
     Args:
-        name: The name of the CDS view to look up.
-        package: The package of the CDS view to look up.
-        shortDescription: The short description of the CDS view to look up.
+        package: The package of the CDS views to look up (mandatory).
+        name: The name (or part of the name) of the CDS view to look up (optional).
+        shortDescription: The short description (or part of it) of the CDS view to look up (optional).
 
     Returns:
         A list of CDS views matching the search criteria.
@@ -87,7 +87,7 @@ async def search_cds_views(name: str = "", package: str = "", shortDescription: 
         try:
     
             # The /search is the action to be performed
-            response = await client.get(url + "/search", params={"name": name, "package": package, "shortDescription": shortDescription, "r": str(uuid.uuid4())})
+            response = await client.get(url + "/search", params={"name": name, "package": package, "description": shortDescription, "r": str(uuid.uuid4())})
 
         except httpx.RequestError as e:
             return f"Error: {e!r}"        
@@ -118,10 +118,40 @@ async def update_cds_view(cds: CdsUpdate) -> str:
         except httpx.RequestError as e:
             return f"Error: {e!r}"
 
+async def activate_cds_view(name: str) -> str:
+    """Activates a CDS view with inactive changes.
+
+    create_cds_view and update_cds_view already activate the CDS view. Use this tool only if a CDS view
+    is inactive, e.g. because a previous activation failed.
+
+    If the activation fails, the reasons are returned.
+
+    Args:
+        name: The name of the CDS view (DDL source) to activate.
+
+    Returns:
+        A message indicating whether the activation was successful or not.
+    """
+
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+
+        try:
+
+            response = await client.get(url + "/activate", params={"name": name, "r": str(uuid.uuid4())})
+
+        except httpx.RequestError as e:
+            return f"Error: {e!r}"
+
+        if response.is_error:
+            return f"Error: {response.status_code} - {response.reason_phrase}"
+
+        return response.text
+
 def get_tools():
     return [
         ("create_cds_view", create_cds_view),
         ("read_cds_view", read_cds_view),
         ("search_cds_views", search_cds_views),
         ("update_cds_view", update_cds_view),
+        ("activate_cds_view", activate_cds_view),
     ]

@@ -84,7 +84,7 @@ There are no tools to delete objects. Delete them in the SAP system.
 | Structure | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | Database table | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | Table type | ✓ | ✓ | ✓ | ✓ | | ✓ |
-| CDS view | ✓ | ✓ | ✓ | ✓ | | |
+| CDS view | ✓ | ✓ | ✓ | ✓ | | ✓ |
 
 ### Messages
 

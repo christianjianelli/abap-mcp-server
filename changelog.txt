@@ -8,6 +8,16 @@ Legend
 + : added
 - : removed
 
+2026-12-21
+-------------------
+
++ CDS view tools - Activation of CDS views; if it fails, the errors of the DDL source check are returned (requires the new version of class YCL_AAI_FC_CDS_TOOLS and class YCL_AAI_REST_CDS_MCP)
+* CDS view tools - The check returns the errors found instead of always reporting no errors, and unknown actions return an error (requires the same classes)
+* CDS view tools - If the activation fails after creating or updating, the CDS view is shown as inactive in ADT and the reasons are returned; a created CDS view is added to the transport request also if its activation fails (requires the new version of class YCL_AAI_FC_CDS_TOOLS)
+* CDS view tools - CDS views that were never activated are found by read and update; read returns the inactive version if there is one (requires the new version of class YCL_AAI_FC_CDS_TOOLS)
+* CDS view tools - The search filters by the short description
+! CDS view tools - The package is mandatory in the search
+
 2026-12-20
 -------------------
 
