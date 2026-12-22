@@ -8,6 +8,12 @@ Legend
 + : added
 - : removed
 
+2026-12-22
+-------------------
+
++ Transport request tools - Add the objects of a transport request or task to a transport of copies, then sort and compress it; table keys (e.g. customizing) are copied too (requires the new version of class YCL_AAI_FC_CTS_API, class YCL_AAI_FC_TRANSPORT_TOOLS and class YCL_AAI_REST_TRANSPORT_MCP)
+* Transport request tools - Read lists language entries (LANG) of the same object once per language and shows the language (requires the new version of class YCL_AAI_FC_CTS_API and class YCL_AAI_FC_TRANSPORT_TOOLS)
+
 2026-12-21
 -------------------
 

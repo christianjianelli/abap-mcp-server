@@ -105,7 +105,7 @@ There are no tools to delete objects. Delete them in the SAP system.
 |---|---|
 | Mass activation | Activate a list of objects or all objects in a transport request, and list the supported object types |
 | Version history | List the versions of an object, read any of them (source code, or the definition of a dictionary object as text) and compare two versions as a unified diff. Supports programs, includes, classes, interfaces, function modules, tables, structures, data elements, domains and table types |
-| Transport requests | Create, read, search, change the description, release, and find the current modifiable request of an object |
+| Transport requests | Create, read, search, change the description, release, find the current modifiable request of an object, and add the objects of a request or task to a transport of copies |
 | SQL | SELECT, INSERT, UPDATE and DELETE on [whitelisted tables](#sql-tools-security) |
 | Current user | Get the username configured for the SAP connection |
 
