@@ -175,6 +175,40 @@ async def change_transport_request_description(transport_request: str, new_descr
         
         return response.text
 
+async def add_objects_to_transport_of_copies(transport_of_copies: str, source: str) -> str:
+    """Adds the objects of a transport request or task to a transport of copies, then sorts and compresses it.
+
+    If the source is a transport request, the objects assigned directly to it and the objects of all its
+    tasks are added. If it is a task, only the objects of that task are added. Table keys of table entries
+    (e.g. customizing) are copied along. The transport of copies is NOT released by this tool.
+
+    Typical workflow: create_transport_request (category T), then this tool once per source transport
+    request or task, then release_transport_request for the transport of copies when the user asks.
+
+    Args:
+        transport_of_copies: The target transport of copies. It must be modifiable and belong to the
+            current user.
+        source: The source workbench, customizing or transport of copies request, or a task. Any status
+            and any owner.
+
+    Returns:
+        The number of object and table key entries added, or an error message.
+    """
+
+    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+
+        try:
+
+            response = await client.put(url + "/add_objects", params={"transport": transport_of_copies, "source": source, "r": str(uuid.uuid4())})
+
+        except httpx.RequestError as e:
+            return f"Error: {e!r}"
+
+        if response.is_error:
+            return f"Error: {response.status_code} - {response.reason_phrase}"
+
+        return response.text
+
 def get_tools():
     return [
         ("create_transport_request", create_transport_request),
@@ -183,4 +217,5 @@ def get_tools():
         ("get_current_transport_request", get_current_transport_request),
         ("release_transport_request", release_transport_request),
         ("change_transport_request_description", change_transport_request_description),
+        ("add_objects_to_transport_of_copies", add_objects_to_transport_of_copies),
     ]
