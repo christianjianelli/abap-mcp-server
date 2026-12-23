@@ -30,7 +30,9 @@ Legend
 + All tools - The SAP client and the logon language can be set with the variables SAP_CLIENT and LOGON_LANGUAGE
 + Message tools - The message number is optional when creating a message; the next free number is used
 + Message class tools - Search for message classes in a package
++ Text element tools - Create text symbols, and read, update and translate the text symbols and selection texts of programs (requires the new version of class YCL_AAI_FC_TEXT_POOL_TOOLS and class YCL_AAI_REST_TEXT_POOL_MCP)
 * Transport request tools - The current transport request of a message class (MSAG) is found also if only messages or the description were changed (requires the new version of class YCL_AAI_FC_CTS_API)
+* Transport request tools - The current transport request of a program (PROG) is found also if only the text elements were changed (requires the new version of class YCL_AAI_FC_CTS_API)
 
 2026-12-22
 -------------------

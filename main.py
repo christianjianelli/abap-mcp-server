@@ -17,6 +17,7 @@ from tools import (
     transport_request,
     message_class,
     message,
+    text_pool,
     transaction,
     abap_activate,
     version,
@@ -91,6 +92,10 @@ for tool_name, tool_function in message_class.get_tools():
 
 # Register the ABAP message tools
 for tool_name, tool_function in message.get_tools():
+    mcp.tool(name=tool_name)(tool_function)
+
+# Register the ABAP text element tools
+for tool_name, tool_function in text_pool.get_tools():
     mcp.tool(name=tool_name)(tool_function)
 
 # Register the ABAP transaction tools

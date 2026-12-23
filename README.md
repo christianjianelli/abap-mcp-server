@@ -95,6 +95,15 @@ There are no tools to delete objects. Delete them in the SAP system.
 
 The description of a message class can only be changed if the logon language is its original language.
 
+### Text elements
+
+| Object | Read | Create | Update | Translate |
+|---|:-:|:-:|:-:|:-:|
+| Text symbol of a program | ✓ | ✓ | ✓ | ✓ |
+| Selection text of a program | ✓ | | ✓ | ✓ |
+
+Only programs in the customer namespaces `Z*` and `Y*` can be changed. SAP provides the selection texts when a field is added to the selection screen; set them with the update after activating the program. Texts from the ABAP Dictionary, program titles and list headings cannot be changed.
+
 ### Transactions
 
 | Object | Read | Search | Create | Translate |
