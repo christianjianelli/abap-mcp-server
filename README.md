@@ -88,10 +88,12 @@ There are no tools to delete objects. Delete them in the SAP system.
 
 ### Messages
 
-| Object | Read | Create | Update | Translate |
-|---|:-:|:-:|:-:|:-:|
-| Message class | ✓ | ✓ | ✓ | |
-| Message | ✓ | ✓ | ✓ | ✓ |
+| Object | Read | Search | Create | Update | Translate |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Message class | ✓ | ✓ | ✓ | ✓ | |
+| Message | ✓ | | ✓ | ✓ | ✓ |
+
+The description of a message class can only be changed if the logon language is its original language.
 
 ### Transactions
 

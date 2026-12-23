@@ -8,6 +8,29 @@ Legend
 + : added
 - : removed
 
+2026-12-23
+-------------------
+
+* Message tools - Messages are created and updated in the original language of the message class instead of the logon language (requires the new version of class YCL_AAI_FC_MESSAGE_CLASS_TOOLS and class YCL_AAI_REST_MESSAGE_MCP)
+* Message tools - Creating a message no longer overwrites an existing one, and updating or translating no longer creates a missing one
+* Message tools - Numbers above 999 and texts longer than 73 characters are refused instead of truncated
+* Message tools - The message 000 can be created
+* Message tools - Translations are no longer written to the wrong language, e.g. Italian instead of Indonesian
+* Message tools - Unknown actions and empty payloads return an error
+* Message class tools - Reading shows the description also if the logon language is not the original language (requires the new version of class YCL_AAI_FC_MESSAGE_CLASS_TOOLS and class YCL_AAI_REST_MESSAGE_CLASS_MCP)
+* Message class tools - A changed description is recorded with the correct object type (MSAD), before it is saved
+* Message class tools - Name, package and description are checked before the message class is created
+! Message class tools - The description can only be changed if the logon language is the original language
+! Message and message class tools - SAP and generated message classes, and objects locked by another user, cannot be changed
+! Message and message class tools - The reasons given by the transport system are returned
+! Message tools - A translation is recorded only as language entry (LANG)
+! Message tools - New messages are marked as self-explanatory, as in SE91
+! Message tools - Reading a message shows the original and the available languages
+! Message class tools - Reading shows the current transport request
++ Message tools - The message number is optional when creating a message; the next free number is used
++ Message class tools - Search for message classes in a package
+* Transport request tools - The current transport request of a message class (MSAG) is found also if only messages or the description were changed (requires the new version of class YCL_AAI_FC_CTS_API)
+
 2026-12-22
 -------------------
 
