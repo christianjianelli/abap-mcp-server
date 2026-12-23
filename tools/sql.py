@@ -7,6 +7,8 @@ from typing import Dict, List, Literal, Optional, Union
 from dotenv import load_dotenv
 from pydantic import BaseModel, model_validator
 
+from tools.sap_client import sap_client
+
 Scalar = Union[bool, int, float, str]
 
 class Condition(BaseModel):
@@ -25,9 +27,6 @@ class Condition(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "sql_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 def _to_text(value: Scalar) -> str:
     # ABAP booleans are 'X' and ' '
@@ -64,7 +63,7 @@ async def execute_sql_query(fieldlist: str, table: str, conditions: List[Conditi
         A string containing the results of the query, or an error message if the query fails.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -89,7 +88,7 @@ async def execute_sql_insert(table: str, data: Dict[str, Optional[Scalar]]) -> s
         A string containing the result of the INSERT statement, or an error message if the statement fails.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -115,7 +114,7 @@ async def execute_sql_update(table: str, values: Dict[str, Scalar], conditions: 
         A string containing the result of the UPDATE statement, or an error message if the statement fails.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -140,7 +139,7 @@ async def execute_sql_delete(table: str, conditions: List[Condition]) -> str:
         A string containing the result of the DELETE statement, or an error message if the statement fails.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

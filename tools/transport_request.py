@@ -5,12 +5,11 @@ from typing import Literal
 
 from dotenv import load_dotenv
 
+from tools.sap_client import sap_client
+
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "transport_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def create_transport_request(category: Literal["W", "K", "T"], description: str) -> str:
     """Creates a transport request in the SAP system.
@@ -23,7 +22,7 @@ async def create_transport_request(category: Literal["W", "K", "T"], description
         The result of the creation operation, or an error message.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
         try:
             response = await client.post(
                 url,
@@ -47,7 +46,7 @@ async def read_transport_request(transport_request: str) -> str:
         A string describing the transport request (description, owner, creation date, etc.).
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -76,7 +75,7 @@ async def search_transport_requests(description: str, modifiable: bool = True, r
         A string containing the search results, which may include transport request numbers and their descriptions.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
     
         try:
 
@@ -111,7 +110,7 @@ async def get_current_transport_request(object_type: str, object_name: str) -> s
         The transport request number associated with the object, or an error message if not found.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -136,7 +135,7 @@ async def release_transport_request(transport_request: str) -> str:
         The result of the release operation, either success or failure with an error message.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -161,7 +160,7 @@ async def change_transport_request_description(transport_request: str, new_descr
         The result of the modification operation, either success or failure with an error message.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -195,7 +194,7 @@ async def add_objects_to_transport_of_copies(transport_of_copies: str, source: s
         The number of object and table key entries added, or an error message.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

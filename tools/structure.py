@@ -6,6 +6,8 @@ from pydantic import BaseModel
 from typing import List
 from dotenv import load_dotenv
 
+from tools.sap_client import sap_client
+
 class Component(BaseModel):
     fieldName: str
     description: str
@@ -44,9 +46,6 @@ class StructureUpdate(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "structure_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def read_structure(name: str) -> str:
     """Returns the technical information of a structure and its fields.
@@ -58,7 +57,7 @@ async def read_structure(name: str) -> str:
         A string describing the structure (description, fields, etc.).
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -84,7 +83,7 @@ async def search_structures(package: str, name: str = "", description: str = "")
         A string with a list of structures containing their names and descriptions.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -108,7 +107,7 @@ async def create_structure(structure: StructureCreate) -> str:
     Returns:
         A string indicating the result of the creation operation.
     """
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -150,7 +149,7 @@ async def update_structure(structure: StructureUpdate) -> str:
         A string indicating the result of the update operation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -179,7 +178,7 @@ async def activate_structure(name: str) -> str:
         A message indicating whether the activation was successful or not.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

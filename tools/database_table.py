@@ -6,6 +6,8 @@ from pydantic import BaseModel
 from typing import List
 from dotenv import load_dotenv
 
+from tools.sap_client import sap_client
+
 class Component(BaseModel):
     fieldName: str
     keyFlag: bool = False
@@ -47,9 +49,6 @@ class DatabaseTableUpdate(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "db_table_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def read_database_table(name: str) -> str:
     """Returns the technical information of a database table and its fields.
@@ -60,7 +59,7 @@ async def read_database_table(name: str) -> str:
     Returns:
         The technical information of the database table and its fields.
     """
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
         
         try:
     
@@ -86,7 +85,7 @@ async def search_database_tables(package: str, name: str = "", description: str 
         A string with a list of database tables containing their names and descriptions.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -112,7 +111,7 @@ async def create_database_table(table: DatabaseTableCreate) -> str:
         A string indicating the success or failure of the database table creation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -155,7 +154,7 @@ async def update_database_table(table: DatabaseTableUpdate) -> str:
         A string indicating the success or failure of the database table update.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -184,7 +183,7 @@ async def activate_database_table(name: str) -> str:
         A message indicating whether the activation was successful or not.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

@@ -5,12 +5,11 @@ import uuid
 from dotenv import load_dotenv
 from pydantic import BaseModel
 
+from tools.sap_client import sap_client
+
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "cds_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 class CdsCreate(BaseModel):
     name: str
@@ -34,7 +33,7 @@ async def create_cds_view(cds: CdsCreate) -> str:
     Returns:
         A message indicating the result of the operation.
     """
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
         try:
             response = await client.post(url, json=cds.model_dump())
 
@@ -56,7 +55,7 @@ async def read_cds_view(name: str) -> str:
         The source code of the CDS view.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -82,7 +81,7 @@ async def search_cds_views(package: str, name: str = "", shortDescription: str =
         A list of CDS views matching the search criteria.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -106,7 +105,7 @@ async def update_cds_view(cds: CdsUpdate) -> str:
     Returns:
         A message indicating the result of the operation.
     """
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
         try:
             response = await client.put(url, json=cds.model_dump())
 
@@ -133,7 +132,7 @@ async def activate_cds_view(name: str) -> str:
         A message indicating whether the activation was successful or not.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

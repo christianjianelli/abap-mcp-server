@@ -27,6 +27,7 @@ Legend
 ! Message tools - New messages are marked as self-explanatory, as in SE91
 ! Message tools - Reading a message shows the original and the available languages
 ! Message class tools - Reading shows the current transport request
++ All tools - The SAP client and the logon language can be set with the variables SAP_CLIENT and LOGON_LANGUAGE
 + Message tools - The message number is optional when creating a message; the next free number is used
 + Message class tools - Search for message classes in a package
 * Transport request tools - The current transport request of a message class (MSAG) is found also if only messages or the description were changed (requires the new version of class YCL_AAI_FC_CTS_API)

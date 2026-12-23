@@ -5,6 +5,8 @@ import uuid
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
+from tools.sap_client import sap_client
+
 class MessageClassCreate(BaseModel):
     name: str = Field(max_length=20)
     shortDescription: str = Field(min_length=1, max_length=60)
@@ -19,9 +21,6 @@ class MessageClassUpdate(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "message_class_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def read_message_class(name: str) -> str:
     """Returns an ABAP message class with all its messages in the original language.
@@ -33,7 +32,7 @@ async def read_message_class(name: str) -> str:
         A string describing the message class (description, package, original language, current transport request and messages).
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -62,7 +61,7 @@ async def search_message_classes(package: str, name: str = "", description: str 
     if not package.strip():
         return "Error: the package is mandatory."
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -88,7 +87,7 @@ async def create_message_class(messageClass: MessageClassCreate) -> str:
         A string indicating the result of the creation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -116,7 +115,7 @@ async def update_message_class(messageClass: MessageClassUpdate) -> str:
         A string indicating the result of the update.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

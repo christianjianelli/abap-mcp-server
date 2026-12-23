@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field
 from typing import List
 from dotenv import load_dotenv
 
+from tools.sap_client import sap_client
+
 class FixedValue(BaseModel):
     value: str = Field(max_length=10, description="Single value, or lower limit of a value range")
     description: str = Field(max_length=60)
@@ -46,9 +48,6 @@ class DomainTranslate(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "domain_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def read_domain(name: str) -> str:
     """Returns the ABAP domain technical information.
@@ -62,7 +61,7 @@ async def read_domain(name: str) -> str:
         A string describing the domain (description, type, length, decimals, value table, fixed values, etc.).
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -88,7 +87,7 @@ async def search_domains(package: str, name: str = "", description: str = "") ->
         A string summarizing the matching domains.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -117,7 +116,7 @@ async def create_domain(domain: DomainCreate) -> str:
         A string indicating success or failure of the domain creation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -152,7 +151,7 @@ async def update_domain(domain: DomainUpdate) -> str:
         A string indicating success or failure of the domain update.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -179,11 +178,11 @@ async def translate_domain(domain: DomainTranslate) -> str:
         A string indicating success or failure of the domain translation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
-            response = await client.put(url + "/set_translation?r=" + str(uuid.uuid4()), json=domain.model_dump(exclude_none=True))
+            response = await client.put(url + "/set_translation", params={"r": str(uuid.uuid4())}, json=domain.model_dump(exclude_none=True))
     
         except httpx.RequestError as e:
             return f"Error: {e!r}"
@@ -204,7 +203,7 @@ async def get_domain_translation(name: str, language: str) -> str:
         A string containing the translated information.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -232,7 +231,7 @@ async def activate_domain(name: str) -> str:
         A message indicating whether the activation was successful or not.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

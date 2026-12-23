@@ -5,6 +5,8 @@ import uuid
 from dotenv import load_dotenv
 from pydantic import BaseModel
 
+from tools.sap_client import sap_client
+
 class FunctionGroupCreate(BaseModel):
     name: str
     shortDescription: str
@@ -19,9 +21,6 @@ class FunctionGroupUpdate(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "func_group_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 
 async def read_function_group(name: str) -> str:
@@ -37,7 +36,7 @@ async def read_function_group(name: str) -> str:
         The description, package and source code of the ABAP function group.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -63,7 +62,7 @@ async def search_function_groups(package: str, name: str = "", description: str 
         A list of ABAP function groups matching the search criteria.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -89,7 +88,7 @@ async def create_function_group(functionGroupCreate: FunctionGroupCreate) -> str
         A message indicating whether the creation was successful or not.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -123,7 +122,7 @@ async def update_function_group(functionGroupUpdate: FunctionGroupUpdate) -> str
         A message indicating whether the update was successful or not.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -151,7 +150,7 @@ async def check_function_group_syntax(name: str) -> str:
         A message indicating whether the source code is syntactically correct or not.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -180,7 +179,7 @@ async def activate_function_group(name: str) -> str:
         A message indicating whether the activation was successful or not.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

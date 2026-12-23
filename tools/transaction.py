@@ -5,6 +5,8 @@ import os
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
+from tools.sap_client import sap_client
+
 class ReportTransactionCreate(BaseModel):
     transactionCode: str = Field(max_length=20)
     shortDescription: str = Field(max_length=36)
@@ -29,9 +31,6 @@ class TransactionTranslation(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "transaction_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def read_transaction(transactionCode: str) -> str:
     """Returns the definition of an SAP transaction. The transaction is not executed.
@@ -43,7 +42,7 @@ async def read_transaction(transactionCode: str) -> str:
         A string describing the transaction (description, program, screen, type and package).
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -69,7 +68,7 @@ async def search_transactions(package: str, transactionCode: str = "", descripti
         A list of transactions matching the search criteria.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -95,7 +94,7 @@ async def create_report_transaction(transaction: ReportTransactionCreate) -> str
         A message indicating whether the creation was successful or not.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -126,7 +125,7 @@ async def create_dialog_transaction(transaction: DialogTransactionCreate) -> str
     # The screen number has 4 digits in SAP, e.g. 0100
     payload["screenNumber"] = f"{transaction.screenNumber:04d}"
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -150,7 +149,7 @@ async def translate_transaction(translation: TransactionTranslation) -> str:
         A message indicating whether the translation was successful or not.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -175,7 +174,7 @@ async def get_transaction_translation(transactionCode: str, language: str) -> st
         A string containing the translated short description of the transaction.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

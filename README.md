@@ -174,9 +174,13 @@ Create a `.env` file in the project root and configure the connection to your AB
 BASE_URL=https://vhcalnplci.dummy.nodomain:44300/sap/yaai/
 SAP_USERNAME=<your-username>
 SAP_PASSWORD=<your-password>
+SAP_CLIENT=<your-client>
+LOGON_LANGUAGE=<your-logon-language>
 ```
 
 `BASE_URL` is used as the prefix for the individual MCP tool endpoints. Update the host (https://vhcalnplci.dummy.nodomain) and port (44300) to match your ABAP server.
+
+`SAP_CLIENT` (for example `001`) and `LOGON_LANGUAGE` (for example `EN`) are optional. They are sent with every request as `sap-client` and `sap-language`. If a variable is missing or empty, its parameter is not sent and the SAP system determines the value.
 
 ### 5. Connect your MCP client
 
@@ -205,7 +209,7 @@ Test the command once in a terminal before you add it to a client. If it starts 
  
 ### SAP credentials
  
-The server reads `BASE_URL`, `SAP_USERNAME` and `SAP_PASSWORD` from the `.env` file in the project folder, whatever folder the client starts it from, so you don't need to repeat them in the client configuration.
+The server reads `BASE_URL`, `SAP_USERNAME`, `SAP_PASSWORD`, `SAP_CLIENT` and `LOGON_LANGUAGE` from the `.env` file in the project folder, whatever folder the client starts it from, so you don't need to repeat them in the client configuration.
  
 You can also pass them as environment variables from the client (shown below). Variables set by the client take precedence over `.env`. Don't put the password in a configuration file that is committed to Git (for example a project `.mcp.json` or `.codex/config.toml`).
  

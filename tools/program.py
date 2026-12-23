@@ -6,6 +6,8 @@ from typing import Optional
 from dotenv import load_dotenv
 from pydantic import BaseModel
 
+from tools.sap_client import sap_client
+
 class ProgramCreate(BaseModel):
     name: str
     shortDescription: str
@@ -21,9 +23,6 @@ class ProgramUpdate(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "program_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 
 async def read_program(name: str) -> str:
@@ -40,7 +39,7 @@ async def read_program(name: str) -> str:
         The source code of the ABAP program.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -68,7 +67,7 @@ async def search_programs(package: str, name: str = "", description: str = "") -
         A list of ABAP programs matching the search criteria.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -94,7 +93,7 @@ async def create_program(programCreate: ProgramCreate) -> str:
         A message indicating whether the creation was successful or not.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -131,7 +130,7 @@ async def update_program(programUpdate: ProgramUpdate) -> str:
         A message indicating whether the update was successful or not.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -158,7 +157,7 @@ async def activate_program(name: str) -> str:
         A message indicating whether the activation was successful or not.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -184,7 +183,7 @@ async def check_program_syntax(name: str) -> str:
         A message indicating whether the source code is syntactically correct or not.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

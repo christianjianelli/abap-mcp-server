@@ -6,6 +6,8 @@ from pydantic import BaseModel
 from typing import List
 from dotenv import load_dotenv
 
+from tools.sap_client import sap_client
+
 class Object(BaseModel):
     object: str
     objName: str
@@ -17,9 +19,6 @@ class Objects(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "abap_activate_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def mass_activate(objects: Objects) -> str:
     """Activates multiple objects in the SAP ABAP system based on the provided objects list.
@@ -31,7 +30,7 @@ async def mass_activate(objects: Objects) -> str:
         A string indicating the success or failure of the objects activation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -55,7 +54,7 @@ async def mass_activate_for_transport_request(transport_request: str) -> str:
         A string indicating the success or failure of the objects activation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -79,7 +78,7 @@ async def get_allowed_object_types() -> str:
         A string containing the allowed object types for mass activation.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 

@@ -5,6 +5,8 @@ import uuid
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
+from tools.sap_client import sap_client
+
 class MessageCreate(BaseModel):
     messageClass: str = Field(max_length=20)
     messageNumber: int | None = Field(default=None, ge=0, le=999, description="If not sent, the next free number from 001 is used")
@@ -27,9 +29,6 @@ class MessageTranslate(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "message_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def create_message(message: MessageCreate) -> str:
     """Creates a new message in an existing ABAP message class, in the original language of the message class.
@@ -43,7 +42,7 @@ async def create_message(message: MessageCreate) -> str:
         A string indicating the result of the creation, including the message number.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -71,7 +70,7 @@ async def read_message(messageClass: str, messageNumber: int, language: str = ""
         A string describing the message.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -101,7 +100,7 @@ async def update_message(message: MessageUpdate) -> str:
         A string indicating the result of the update.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
@@ -127,11 +126,11 @@ async def translate_message(message: MessageTranslate) -> str:
         A string indicating the result of the translation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
-            response = await client.put(url + "/set_translation?r=" + str(uuid.uuid4()), json=message.model_dump())
+            response = await client.put(url + "/set_translation", params={"r": str(uuid.uuid4())}, json=message.model_dump())
 
         except httpx.RequestError as e:
             return f"Error: {e!r}"

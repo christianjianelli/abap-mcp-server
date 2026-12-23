@@ -5,6 +5,8 @@ import os
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
+from tools.sap_client import sap_client
+
 class DataElementCreate(BaseModel):
     name: str = Field(max_length=30)
     shortDescription: str = Field(max_length=60)
@@ -45,9 +47,6 @@ class DataElementTranslation(BaseModel):
 load_dotenv()
 
 url = os.getenv("BASE_URL") + "data_element_mcp"
-username = os.getenv("SAP_USERNAME")
-password = os.getenv("SAP_PASSWORD")
-auth = httpx.BasicAuth(username=username, password=password)
 
 async def read_data_element(name: str) -> str:
     """Returns the ABAP data element technical information.
@@ -61,7 +60,7 @@ async def read_data_element(name: str) -> str:
         A string describing the data element (description, labels, domain, type, length, decimals, search help, etc.).
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -86,7 +85,7 @@ async def search_data_elements(package: str, name: str = "", description: str = 
         A string summarizing the matching data elements.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -118,7 +117,7 @@ async def create_data_element(data_element: DataElementCreate) -> str:
         A string indicating success or failure of the creation operation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -155,7 +154,7 @@ async def update_data_element(data_element: DataElementUpdate) -> str:
         A string indicating success or failure of the update operation.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -186,7 +185,7 @@ async def translate_data_element(translation: DataElementTranslation) -> str:
         A string indicating success or failure of the translation operation.
     """
     
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
     
@@ -211,7 +210,7 @@ async def get_data_element_translation(name: str, language: str) -> str:
         A string containing the translated short description and labels of the data element.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
         try:
     
             response = await client.get(url + "/get_translation", params={"name": name, "language": language, "r": str(uuid.uuid4())})
@@ -239,7 +238,7 @@ async def activate_data_element(name: str) -> str:
         A message indicating whether the activation was successful or not.
     """
 
-    async with httpx.AsyncClient(auth=auth, verify=False, timeout=60) as client:
+    async with sap_client() as client:
 
         try:
 
