@@ -31,6 +31,15 @@ Legend
 + Message tools - The message number is optional when creating a message; the next free number is used
 + Message class tools - Search for message classes in a package
 + Text element tools - Create text symbols, and read, update and translate the text symbols and selection texts of programs (requires the new version of class YCL_AAI_FC_TEXT_POOL_TOOLS and class YCL_AAI_REST_TEXT_POOL_MCP)
+* Transaction tools - Reading shows the correct type; parameter, variant and object-oriented transactions, and dialog transactions with screen 1000, are recognized (requires the new version of class YCL_AAI_FC_TRANSACTION_TOOLS and class YCL_AAI_REST_TRANSACTION_MCP)
+* Transaction tools - Reading shows the description also if there is none in the logon language
+* Transaction tools - An empty translation is refused instead of deleting the existing one
+* Transaction tools - Texts and names that are too long are refused instead of truncated, and unknown actions return an error
+* Transaction tools - Translations show the ISO code of the language instead of the internal SAP key
+! Transaction tools - Only transactions in the customer namespaces (Z*, Y*) can be created or translated; SAP and generated transactions, and transactions locked by another user, cannot be changed
+! Transaction tools - A transaction is only created if the program exists and, for report transactions, is executable
+! Transaction tools - The reasons given by SAP and by the transport system are returned
++ Transaction tools - Reading shows the called transaction and its parameters, class and method, report variant, languages and current transport request; the search shows the type
 * Transport request tools - The current transport request of a message class (MSAG) is found also if only messages or the description were changed (requires the new version of class YCL_AAI_FC_CTS_API)
 * Transport request tools - The current transport request of a program (PROG) is found also if only the text elements were changed (requires the new version of class YCL_AAI_FC_CTS_API)
 

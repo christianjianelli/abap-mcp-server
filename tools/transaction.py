@@ -8,23 +8,23 @@ from dotenv import load_dotenv
 from tools.sap_client import sap_client
 
 class ReportTransactionCreate(BaseModel):
-    transactionCode: str = Field(max_length=20)
-    shortDescription: str = Field(max_length=36)
-    program: str = Field(max_length=40, description="Executable program (report)")
+    transactionCode: str = Field(min_length=1, max_length=20, description="Transaction code in the customer namespace (Z* or Y*)")
+    shortDescription: str = Field(min_length=1, max_length=36, description="Description in the logon language, which becomes the original language")
+    program: str = Field(min_length=1, max_length=40, description="Executable program (report)")
     package: str
     transportRequest: str
 
 class DialogTransactionCreate(BaseModel):
-    transactionCode: str = Field(max_length=20)
-    shortDescription: str = Field(max_length=36)
-    program: str = Field(max_length=40, description="Program that contains the screen")
+    transactionCode: str = Field(min_length=1, max_length=20, description="Transaction code in the customer namespace (Z* or Y*)")
+    shortDescription: str = Field(min_length=1, max_length=36, description="Description in the logon language, which becomes the original language")
+    program: str = Field(min_length=1, max_length=40, description="Program that contains the screen")
     screenNumber: int = Field(ge=1, le=9999, description="Initial screen, e.g. 100")
     package: str
     transportRequest: str
 
 class TransactionTranslation(BaseModel):
-    transactionCode: str = Field(max_length=20)
-    shortDescription: str = Field(max_length=36)
+    transactionCode: str = Field(min_length=1, max_length=20)
+    shortDescription: str = Field(min_length=1, max_length=36, description="Translated description")
     language: str = Field(min_length=2, max_length=2, description="Two-letter ISO code, e.g. PT")
     transportRequest: str
 
@@ -39,7 +39,9 @@ async def read_transaction(transactionCode: str) -> str:
         transactionCode: The transaction code to look up.
 
     Returns:
-        A string describing the transaction (description, program, screen, type and package).
+        A string describing the transaction: description, type (report, dialog, parameter, variant or class method),
+        what it starts (program and screen, called transaction and parameters, or class and method), package,
+        original and available languages, and the current transport request.
     """
 
     async with sap_client() as client:
@@ -65,7 +67,7 @@ async def search_transactions(package: str, transactionCode: str = "", descripti
         description: Optional description filter.
 
     Returns:
-        A list of transactions matching the search criteria.
+        A list of transactions matching the search criteria, with their type and what they start.
     """
 
     async with sap_client() as client:
@@ -86,6 +88,9 @@ async def create_report_transaction(transaction: ReportTransactionCreate) -> str
     """Creates a transaction that starts an executable program (report) with its selection screen.
 
     To start a screen of a program instead, use create_dialog_transaction.
+
+    The program must exist, be active and be executable. Only transactions in the customer namespaces Z* and Y*
+    can be created.
 
     Args:
         transaction: A ReportTransactionCreate object containing the details of the transaction to create.
@@ -112,6 +117,10 @@ async def create_dialog_transaction(transaction: DialogTransactionCreate) -> str
     """Creates a transaction that starts a screen (dynpro) of a program.
 
     To start an executable program (report) instead, use create_report_transaction.
+
+    The program must exist and be active. The existence of the screen is NOT checked: make sure that the program
+    has this screen, otherwise the transaction cannot be started. Only transactions in the customer namespaces Z*
+    and Y* can be created.
 
     Args:
         transaction: A DialogTransactionCreate object containing the details of the transaction to create.
@@ -141,6 +150,9 @@ async def create_dialog_transaction(transaction: DialogTransactionCreate) -> str
 
 async def translate_transaction(translation: TransactionTranslation) -> str:
     """Translates the short description of an existing transaction into another language.
+
+    Only transactions in the customer namespaces Z* and Y* can be translated. The description in the original
+    language cannot be changed with this tool.
 
     Args:
         translation: A TransactionTranslation object containing the translation details.

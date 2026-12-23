@@ -109,6 +109,9 @@ Only programs in the customer namespaces `Z*` and `Y*` can be changed. SAP provi
 | Object | Read | Search | Create | Translate |
 |---|:-:|:-:|:-:|:-:|
 | Transaction (report or dialog) | ✓ | ✓ | ✓ | ✓ |
+| Transaction (parameter, variant or class method) | ✓ | ✓ | | ✓ |
+
+Only transactions in the customer namespaces `Z*` and `Y*` can be created or translated. The program must exist and, for report transactions, be executable. The existence of the screen of a dialog transaction is not checked.
 
 ### Activation, versions, transports, SQL and user
 
