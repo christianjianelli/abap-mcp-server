@@ -11,6 +11,7 @@ Legend
 2026-12-24
 -------------------
 
++ ATC tools - Run an ATC check for the objects of a transport request or task, and read the latest results (requires the new version of class YCL_AAI_FC_ATC_TOOLS and class YCL_AAI_REST_ATC_MCP)
 + Runtime error tools - Search for runtime errors (short dumps) and read their details, including the ABAP call stack (requires the new version of class YCL_AAI_FC_RUNTIME_ERROR_TOOLS and class YCL_AAI_REST_RUNTIME_ERROR_MCP)
 - Transaction tools - Reading and searching no longer show the called transaction, parameters and variants; parameter and variant transactions are shown with the same type (requires the new version of class YCL_AAI_FC_TRANSACTION_TOOLS)
 - Transaction tools - Object-oriented transactions are no longer supported

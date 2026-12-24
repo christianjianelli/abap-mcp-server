@@ -121,6 +121,16 @@ Only transactions in the customer namespaces `Z*` and `Y*` can be created or tra
 
 Shows the runtime errors of the logon client, as in transaction `ST22`: error, exception, position, error analysis, correction hints, source code extract and call stack. The contents of the variables are not shown as a separate section, but the error texts can contain values. The access is controlled by `YAAI_MCP` only; the authorization for transaction `ST22` is not checked.
 
+### ABAP Test Cockpit (ATC)
+
+| Object | Run a check | Read the latest results |
+|---|:-:|:-:|
+| Transport request or task | ✓ | ✓ |
+
+Checks all objects of a transport request or task, with the default check variant of the system or the one you choose. Errors and warnings are listed with their position, description, check and source code line (at most 200, errors first); information messages are only counted. Checks that could not be executed are reported. Only the results of checks started with these tools by the same SAP user are found.
+
+A check can take several minutes. The server waits up to 10 minutes for it; if your MCP client has a shorter time limit for tools, increase it or read the results later.
+
 ### Activation, versions, transports, SQL and user
 
 | Area | What you can do |
@@ -392,9 +402,9 @@ The object has only the field `ACTVT` (activity). The authorization is valid for
 
 | Activity | Description | Operations |
 |----------|-------------|------------|
-| `01` | Create | Create objects, messages and transport requests, SQL INSERT |
+| `01` | Create | Create objects, messages and transport requests, run ATC checks, SQL INSERT |
 | `02` | Change | Update, translate and activate objects, change and release transport requests, SQL UPDATE and DELETE |
-| `03` | Display | Read and search, syntax check, version history, SQL queries |
+| `03` | Display | Read and search, syntax check, ATC results, version history, SQL queries |
 
 Add the object to a role in transaction `PFCG`, generate the profile and assign the role to the user. A user with activity `03` only has read-only access. Without the required activity, the tools return the error 403.
 
