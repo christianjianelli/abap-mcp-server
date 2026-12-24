@@ -113,6 +113,14 @@ Only programs in the customer namespaces `Z*` and `Y*` can be changed. SAP provi
 
 Only transactions in the customer namespaces `Z*` and `Y*` can be created or translated. The program must exist and, for report transactions, be executable. The existence of the screen of a dialog transaction is not checked. For parameter and variant transactions, only the description and the type are shown, not the called transaction and its parameters. Object-oriented transactions are not supported.
 
+### Runtime errors
+
+| Object | Read | Search |
+|---|:-:|:-:|
+| Runtime error (short dump) | ✓ | ✓ |
+
+Shows the runtime errors of the logon client, as in transaction `ST22`: error, exception, position, error analysis, correction hints, source code extract and call stack. The contents of the variables are not shown as a separate section, but the error texts can contain values. The access is controlled by `YAAI_MCP` only; the authorization for transaction `ST22` is not checked.
+
 ### Activation, versions, transports, SQL and user
 
 | Area | What you can do |

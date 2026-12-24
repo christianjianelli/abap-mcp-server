@@ -19,6 +19,7 @@ from tools import (
     message,
     text_pool,
     transaction,
+    runtime_error,
     abap_activate,
     version,
 )
@@ -100,6 +101,10 @@ for tool_name, tool_function in text_pool.get_tools():
 
 # Register the ABAP transaction tools
 for tool_name, tool_function in transaction.get_tools():
+    mcp.tool(name=tool_name)(tool_function)
+
+# Register the ABAP runtime error tools
+for tool_name, tool_function in runtime_error.get_tools():
     mcp.tool(name=tool_name)(tool_function)
 
 # Register the ABAP object version tools
