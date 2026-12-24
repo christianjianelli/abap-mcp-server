@@ -39,9 +39,10 @@ async def read_transaction(transactionCode: str) -> str:
         transactionCode: The transaction code to look up.
 
     Returns:
-        A string describing the transaction: description, type (report, dialog, parameter, variant or class method),
-        what it starts (program and screen, called transaction and parameters, or class and method), package,
-        original and available languages, and the current transport request.
+        A string describing the transaction: description, type, program (report and dialog transactions), screen
+        (dialog transactions), package, original and available languages, and the current transport request.
+        For parameter and variant transactions, the called transaction and the parameters are not returned.
+        Object-oriented transactions are not supported.
     """
 
     async with sap_client() as client:
@@ -67,7 +68,8 @@ async def search_transactions(package: str, transactionCode: str = "", descripti
         description: Optional description filter.
 
     Returns:
-        A list of transactions matching the search criteria, with their type and what they start.
+        A list of transactions matching the search criteria, with their type and, for report and dialog
+        transactions, the program they start.
     """
 
     async with sap_client() as client:
