@@ -8,6 +8,11 @@ Legend
 + : added
 - : removed
 
+2026-12-28
+-------------------
+
++ Where-used tool - Search for the usages of an object, or of a component of a class or interface, with the source code lines (requires the classes YCL_AAI_FC_WHERE_USED_TOOLS and YCL_AAI_REST_WHERE_USED_MCP)
+
 2026-12-24
 -------------------
 

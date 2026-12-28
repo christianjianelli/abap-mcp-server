@@ -21,6 +21,7 @@ from tools import (
     transaction,
     runtime_error,
     atc,
+    where_used,
     abap_activate,
     version,
 )
@@ -110,6 +111,10 @@ for tool_name, tool_function in runtime_error.get_tools():
 
 # Register the ABAP Test Cockpit (ATC) tools
 for tool_name, tool_function in atc.get_tools():
+    mcp.tool(name=tool_name)(tool_function)
+
+# Register the ABAP where-used tools
+for tool_name, tool_function in where_used.get_tools():
     mcp.tool(name=tool_name)(tool_function)
 
 # Register the ABAP object version tools

@@ -131,6 +131,19 @@ Checks all objects of a transport request or task, with the default check varian
 
 A check can take several minutes. The server waits up to 10 minutes for it; if your MCP client has a shorter time limit for tools, increase it or read the results later.
 
+### Where-used list
+
+| Object | Search |
+|---|:-:|
+| Class or interface, or one of its components (method, attribute, constant, type, event) | ✓ |
+| Program, include, function module | ✓ |
+| Database table, structure, data element, domain, table type, CDS view | ✓ |
+| Message class | ✓ |
+
+Shows the objects that use an object, with the package, the method or other part, and the source code lines (default: at most 50 objects, maximum 500). Components must be declared in the class or interface itself, not inherited. Function groups are not supported; search for their function modules.
+
+The search uses the where-used index of the SAP system. Dynamic usages are not found, and the index can be incomplete, especially for SAP standard code.
+
 ### Activation, versions, transports, SQL and user
 
 | Area | What you can do |
@@ -404,7 +417,7 @@ The object has only the field `ACTVT` (activity). The authorization is valid for
 |----------|-------------|------------|
 | `01` | Create | Create objects, messages and transport requests, run ATC checks, SQL INSERT |
 | `02` | Change | Update, translate and activate objects, change and release transport requests, SQL UPDATE and DELETE |
-| `03` | Display | Read and search, syntax check, ATC results, version history, SQL queries |
+| `03` | Display | Read and search, where-used list, syntax check, ATC results, version history, SQL queries |
 
 Add the object to a role in transaction `PFCG`, generate the profile and assign the role to the user. A user with activity `03` only has read-only access. Without the required activity, the tools return the error 403.
 
